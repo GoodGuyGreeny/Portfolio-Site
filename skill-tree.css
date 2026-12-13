@@ -16,7 +16,8 @@
 #skills .atlas-viewport { position:relative; min-width:0; min-height:0; overflow:hidden; touch-action:none; overscroll-behavior:contain; cursor:grab; background:radial-gradient(ellipse at center, #252123 0, #100d12 65%, #09080b 100%); scrollbar-width:thin; scrollbar-color:#766345 #100d12; }
 #skills .atlas-viewport.is-dragging { cursor:grabbing; user-select:none; }
 #skills .atlas-space { position:absolute; inset:0; overflow:hidden; }
-#skills .atlas-world { position:absolute; width:2600px; height:2400px; transform-origin:0 0; background:radial-gradient(circle at center, transparent 0 175px, #c4a56b16 176px 177px, transparent 178px 460px, #c4a56b0b 461px 462px, transparent 463px); }
+/* Anchor the map at the viewport center so resizing preserves a manual pan. */
+#skills .atlas-world { position:absolute; left:50%; top:50%; width:2600px; height:2400px; transform-origin:0 0; background:radial-gradient(circle at center, transparent 0 175px, #c4a56b16 176px 177px, transparent 178px 460px, #c4a56b0b 461px 462px, transparent 463px); }
 #skills .atlas-edges { position:absolute; inset:0; pointer-events:none; }
 #skills .atlas-edge { fill:none; stroke-width:2; opacity:.55; }
 #skills .atlas-edge--project { stroke-dasharray:7 7; opacity:.35; }
@@ -93,12 +94,15 @@
 
 /* Sidequests are scoped to the selected skill and its descendants. */
 #skills .atlas-layout:has(#atlas-quests:not([hidden])) {
+  /* Let the list scroll within the grid instead of sizing both rows to its contents. */
+  flex-basis: 0;
   grid-template-columns: minmax(0,1fr) clamp(18rem, 27vw, 24rem);
 }
 #skills .atlas-node.is-linked { z-index: 5; }
 #skills .atlas-node.is-linked .atlas-label { opacity: 1; visibility: visible; }
 #skills .atlas-node.is-linked .atlas-emblem { outline: 2px solid var(--node-color); outline-offset: 8px; }
 #skills #atlas-quests {
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0 1rem 1rem;
@@ -108,6 +112,15 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
   font: 500 0.85rem/1.35 'Chakra Petch', sans-serif;
+}
+#atlas-help .atlas-touch-help { display: none; }
+@media (pointer: coarse) {
+  #atlas-help .atlas-touch-help { display: inline; }
+  #atlas-help .atlas-desktop-help { display: none; }
+}
+@media (any-pointer: coarse) {
+  /* At either end of the list, let a short screen scroll within the Skill Tree. */
+  #skills #atlas-quests { overscroll-behavior-y: auto; }
 }
 #atlas-quests .atlas-quest-bar {
   display: flex;
@@ -188,7 +201,8 @@
   border-color: var(--color-green-primary);
   background: var(--color-panel-raised);
 }
-@media (max-width: 800px) {
+/* Landscape phones have space beside the map but little room below it. */
+@media (max-width: 800px) and (orientation: portrait), (max-width: 539px) {
   #skills .atlas-layout:has(#atlas-quests:not([hidden])) {
     grid-template-columns: minmax(0,1fr);
     grid-template-rows: minmax(12rem, 1fr) minmax(15rem, 1.2fr);

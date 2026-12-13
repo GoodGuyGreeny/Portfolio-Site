@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Palash Mathur's portfolio of game development, code, and creative interests.">
   <title>Palash Mathur Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="images/pm.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Rajdhani:wght@400;500;600;700&amp;display=swap">
   <script src="boot.js"></script>
   <link rel="stylesheet" href="style.css">
   <script defer src="vendor/typed.umd.js"></script>
@@ -51,7 +55,7 @@
       <div class="home-hud home-hud--top" aria-hidden="true"><span>PM / PERSONAL TERMINAL</span><span><i></i> SYSTEM ONLINE</span></div>
       <div class="home-title-card">
         <p class="home-kicker">CODE. CREATE. PLAY.</p>
-        <h2 id="home-heading"><span class="home-firstname">PALASH</span><span class="home-lastname">MATHUR</span><span class="home-edition">THE PORTFOLIO</span></h2>
+        <h1 id="home-heading"><span class="home-firstname">PALASH</span> <span class="home-lastname">MATHUR</span> <span class="home-edition">THE PORTFOLIO</span></h1>
         <p class="home-description">Game development &amp; interactive media.</p>
         <div class="home-launch">
           <p class="terminal-prompt"><span class="sr-only">Press Play to Continue</span><span id="title-prompt" aria-hidden="true">Press Play to Continue</span></p>
@@ -82,7 +86,7 @@
           </ul>
         </nav>
       </div>
-      <div class="welcome-return screen-footer"><a class="screen-back" href="#home"><span aria-hidden="true">&#8592;</span> Back to Title Screen</a><span class="menu-footer">YOUR NEXT STOP IS UP TO YOU.</span></div>
+      <div class="welcome-return screen-footer"><a class="screen-back" href="#home"><span aria-hidden="true">&#8592;</span> Back to Title Screen</a><span class="menu-footer"><a class="screen-back" href="credits.html">Site credits</a></span></div>
     </section>
 
     <!-- AI assistance: generated and refined the character dossier and interactive portrait selector.
@@ -96,16 +100,16 @@
         <div class="dossier-visual">
           <div class="portrait-stage">
           <div class="dossier-portrait">
-            <img id="profile-portrait" src="images/palash-1.jpeg" alt="Palash Mathur, portrait photo one">
+            <img id="profile-portrait" src="images/palash-1.jpeg" width="964" height="971" loading="lazy" decoding="async" alt="Palash Mathur, portrait photo one">
             <div class="dossier-scan" aria-hidden="true"></div>
             <span class="portrait-id" aria-hidden="true">PM_01 / VISUAL RECORD</span>
           </div>
           </div>
           <div class="portrait-selector" role="group" aria-label="Choose profile photo">
-            <button type="button" data-portrait="1" aria-label="Show portrait one" aria-pressed="true"><img src="images/palash-1.jpeg" alt=""><span>01</span></button>
-            <button type="button" data-portrait="2" aria-label="Show portrait two" aria-pressed="false"><img src="images/palash-2.jpeg" alt=""><span>02</span></button>
-            <button type="button" data-portrait="3" aria-label="Show portrait three" aria-pressed="false"><img src="images/palash-3.jpeg" alt=""><span>03</span></button>
-            <button type="button" data-portrait="4" aria-label="Show portrait four" aria-pressed="false"><img src="images/palash-4.jpeg" alt=""><span>04</span></button>
+            <button type="button" data-portrait="1" aria-label="Show portrait 01" aria-pressed="true"><img src="images/palash-1.jpeg" width="964" height="971" loading="lazy" decoding="async" alt=""><span>01</span></button>
+            <button type="button" data-portrait="2" aria-label="Show portrait 02" aria-pressed="false"><img src="images/palash-2.jpeg" width="964" height="955" loading="lazy" decoding="async" alt=""><span>02</span></button>
+            <button type="button" data-portrait="3" aria-label="Show portrait 03" aria-pressed="false"><img src="images/palash-3.jpeg" width="967" height="960" loading="lazy" decoding="async" alt=""><span>03</span></button>
+            <button type="button" data-portrait="4" aria-label="Show portrait 04" aria-pressed="false"><img src="images/palash-4.jpeg" width="968" height="688" loading="lazy" decoding="async" alt=""><span>04</span></button>
           </div>
         </div>
         <div class="dossier-info">
@@ -116,8 +120,8 @@
             <div><dt>University</dt><dd>Michigan State University</dd></div>
             <div><dt>Age</dt><dd>19</dd></div>
           </dl>
-          <div class="dossier-interests" aria-label="Interests"><span>CODE</span><span>GAMES</span><span>MUSIC</span></div>
-          <blockquote class="dossier-quote"><p>There is so much to talk about that words can't even begin to express it! It's honestly tough being an interesting person :P</p></blockquote>
+          <div class="dossier-interests" role="group" aria-label="Interests"><span>CODE</span><span>GAMES</span><span>MUSIC</span></div>
+          <div class="dossier-quote"><p>I build games in Unity and C#. Each project starts with something I want to learn, from getting a jump to feel right to making a level react to music.</p></div>
           <p class="dossier-signoff">END OF RECORD <span aria-hidden="true">////////////////</span></p>
         </div>
       </div>
@@ -162,7 +166,7 @@
             </div>
           </div>
         </div>
-        <p class="codex-description">If there exists a universe where games don't exist, I don't exist. #GamesAreArt</p>
+        <p class="codex-description">I used to stick to the same few genres. Now I play with a question in mind. What makes me want to try one more time?</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-anime" class="codex-entry" aria-labelledby="love-anime-heading">
@@ -192,7 +196,7 @@
             </div>
           </div>
         </div>
-        <p class="codex-description">Still waiting for my 12 episode anime arc...</p>
+        <p class="codex-description">Still waiting for my 12-episode anime arc.</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-manga" class="codex-entry" aria-labelledby="love-manga-heading">
@@ -202,33 +206,33 @@
           <div class="codex-carousel-window" id="manga-image-strip">
             <div class="codex-carousel-track">
               <div class="codex-carousel-group">
-                <img class="codex-carousel-image" src="images/codex/manga/81W3vUPkBFL._AC_UF1000%2C1000_QL80_.jpg" alt="Who Made Me a Princess" width="737" height="1000" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/9781975319434_p0.jpg" alt="Solo Leveling" width="519" height="746" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/81W3vUPkBFL._AC_UF1000%2C1000_QL80_.jpg" alt="Who Made Me a Princess, Vol. 5" width="737" height="1000" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/9781975319434_p0.jpg" alt="Solo Leveling, Vol. 1" width="519" height="746" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/manga/d58cln59flkb1.jpg" alt="The Infinite Mage" width="400" height="600" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/geafsoye4tbc1.jpg" alt="Reincarnation of the Suicidal Battle God" width="800" height="1130" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(1).jpg" alt="Fire Force" width="453" height="677" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(2).jpg" alt="Assassination Classroom" width="466" height="656" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(3).jpg" alt="Horimiya" width="365" height="547" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(4).jpg" alt="Romantic Killer" width="365" height="547" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(5).jpg" alt="Kowloon Generic Romance" width="373" height="536" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(6).jpg" alt="Blue Box" width="223" height="350" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(7).jpg" alt="Kimi ni Todoke: From Me to You" width="365" height="547" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(8).jpg" alt="My Happy Marriage" width="316" height="450" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(9).jpg" alt="Ao Haru Ride" width="373" height="560" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(10).jpg" alt="Bleach" width="452" height="678" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(11).jpg" alt="Fruits Basket" width="373" height="536" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(12).jpg" alt="Villains Are Destined to Die" width="464" height="660" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/geafsoye4tbc1.jpg" alt="Reincarnation of the Suicidal Battle God (Doom Breaker)" width="800" height="1130" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(1).jpg" alt="Fire Force, Vol. 34" width="453" height="677" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(2).jpg" alt="Assassination Classroom, Vol. 1" width="466" height="656" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(3).jpg" alt="Horimiya, Vol. 16" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(4).jpg" alt="Romantic Killer, Vol. 1" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(5).jpg" alt="Kowloon Generic Romance, Vol. 10" width="373" height="536" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(6).jpg" alt="Blue Box, Vol. 1" width="223" height="350" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(7).jpg" alt="Kimi ni Todoke: From Me to You, Vol. 1" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(8).jpg" alt="My Happy Marriage, Vol. 6" width="316" height="450" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(9).jpg" alt="Ao Haru Ride, Vol. 1" width="373" height="560" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(10).jpg" alt="Bleach, Vol. 1" width="452" height="678" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(11).jpg" alt="Fruits Basket Collector’s Edition, Vol. 1" width="373" height="536" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(12).jpg" alt="Villains Are Destined to Die, Vol. 1" width="464" height="660" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/manga/images%20(13).jpg" alt="The Novel’s Extra" width="460" height="667" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images%20(14).jpg" alt="A black-haired man carrying a red-haired woman in a blue magical glow" width="387" height="516" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/images.jpg" alt="Sakamoto Days" width="463" height="663" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/the-villainess-is-a-marionette.webp" alt="The Villainess Is a Marionette" width="1422" height="1920" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/manga/KrcuF_sMgMMKWOQPwnkMP7vUUCZfRbt3oAG-xZ1wafs.webp" alt="Survival Story of a Sword King in a Fantasy World" width="400" height="540" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(14).jpg" alt="Ending Maker" width="387" height="516" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images.jpg" alt="Sakamoto Days, Vol. 7" width="463" height="663" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/the-villainess-is-a-marionette.webp" alt="The Villainess Is a Marionette, Vol. 1" width="1422" height="1920" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/KrcuF_sMgMMKWOQPwnkMP7vUUCZfRbt3oAG-xZ1wafs.webp" alt="Survival Story of a Sword King in a Fantasy World (Latna Saga)" width="400" height="540" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/manga/txu7rra9rlad1.jpg" alt="Secret Lady" width="736" height="1087" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
         </div>
-        <p class="codex-description">I love reading and I think Manga/Manhwas are such an underrated form of visual literature.</p>
+        <p class="codex-description">I love the way manga and manhwa tell stories. A single panel can make me stop scrolling.</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-music" class="codex-entry" aria-labelledby="love-music-heading">
@@ -241,56 +245,61 @@
                 <img class="codex-carousel-image" src="images/codex/music/0_tIPQhg44lY_02A9u.jpg" alt="Eminem — The Marshall Mathers LP" width="1080" height="1071" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/1_nijoe3-CnkciDDR71xPAUA.jpg" alt="50 Cent — Get Rich or Die Tryin’" width="500" height="500" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/2014outkast_stankonia_101213.jpg" alt="OutKast — Stankonia" width="600" height="553" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/152796-igor-2.jpg" alt="Tyler, the Creator — IGOR" width="690" height="690" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273dc19611b9218c95a1cdebc9a.jpg" alt="Illustration of a guitarist sitting on a skateboard against a blue background" width="640" height="640" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/152796-igor-2.jpg" alt="Tyler, The Creator — IGOR" width="690" height="690" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273dc19611b9218c95a1cdebc9a.jpg" alt="boy pablo — Soy Pablo" width="640" height="640" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b27377b9aeb46d46a39699ac4b77.jpg" alt="Laufey — Everything I Know About Love" width="640" height="640" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273352f44aed6f226c6ea28b961.jpg" alt="Barfi! soundtrack" width="640" height="640" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273352f44aed6f226c6ea28b961.jpg" alt="Pritam — Barfi! (Original Motion Picture Soundtrack)" width="640" height="640" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/Abbey%2BRoad%2BAlbum%2BCover.webp" alt="The Beatles — Abbey Road" width="1029" height="1012" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/AOTATame-Impala.webp" alt="Tame Impala — Currents" width="900" height="900" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/Artist-Designed20Covers%25202.webp" alt="Kanye West — Graduation" width="960" height="870" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/Childish_Gambino_-_Awaken%2C_My_Love!.png" alt="Childish Gambino — “Awaken, My Love!”" width="316" height="316" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(1).jpg" alt="Boy Pablo — Wachito Rico" width="554" height="554" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(2).jpg" alt="Ra.One soundtrack" width="447" height="447" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(3).jpg" alt="Album cover with a man in a pink kitchen looking over his shoulder" width="447" height="447" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(4).jpg" alt="Do That Again — red cover with a small photograph" width="225" height="225" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(5).jpg" alt="Album cover with a man leaning over a kitchen stove" width="447" height="447" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(6).jpg" alt="BØRNS cover with a multicolored wordmark" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(1).jpg" alt="boy pablo — Wachito Rico" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(2).jpg" alt="Vishal &amp; Shekhar — Ra.One (Original Motion Picture Soundtrack)" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(3).jpg" alt="Malcolm Todd — Sweet Boy" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(4).jpg" alt="Malcolm Todd — Do That Again" width="225" height="225" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(5).jpg" alt="Malcolm Todd — Sweet Boy Pt. 1" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(6).jpg" alt="BØRNS — Candy" width="447" height="447" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/images%20(7).jpg" alt="Hozier — Hozier" width="300" height="300" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/images%20(8).jpg" alt="Hozier — Unreal Unearth" width="300" height="300" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/images%20(9).jpg" alt="Hozier — Wasteland, Baby!" width="554" height="554" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/images%20(15).jpg" alt="Tyler, the Creator — Flower Boy" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(15).jpg" alt="Tyler, The Creator — Flower Boy" width="554" height="554" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/images.jpg" alt="Frank Ocean — Blonde" width="554" height="554" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/Laufey_-_A_Matter_of_Time.png" alt="Laufey — A Matter of Time" width="300" height="300" loading="lazy" decoding="async">
                 <img class="codex-carousel-image" src="images/codex/music/michaeljackson_thriller.jpg" alt="Michael Jackson — Thriller" width="600" height="600" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/Post_Malone_-_Austin.png" alt="Post Malone — Austin" width="300" height="300" loading="lazy" decoding="async">
-                <img class="codex-carousel-image" src="images/codex/music/Rockstar_(soundtrack).jpg" alt="Rockstar soundtrack" width="275" height="275" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Post_Malone_-_Austin.png" alt="Post Malone — AUSTIN" width="300" height="300" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Rockstar_(soundtrack).jpg" alt="A.R. Rahman — Rockstar (Original Motion Picture Soundtrack)" width="275" height="275" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
         </div>
-        <p class="codex-description">Music is my favorite type of stimming! If you see me without headphones that means the songs are too fire and I can't concentrate Lol</p>
+        <p class="codex-description">Music is my favorite way to stim. If you see me without headphones, the song was probably too good for me to concentrate.</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
-      <p class="screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a></p>
+      <p class="screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><a class="screen-back" href="credits.html#codex">Cover credits <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <!-- AI assistance: generated and refined the progressive skill tree markup and discovery controls.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="skills" class="skill-atlas" aria-labelledby="skills-heading">
-      <header class="atlas-heading"><div><h2 id="skills-heading">Skill Tree</h2><span class="atlas-eyebrow screen-label" aria-hidden="true"></span></div><p>Every path is a skill already practiced.<br>Activate a node to discover what connects.</p></header>
+      <header class="atlas-heading"><div><h2 id="skills-heading">Skill Tree</h2><span class="atlas-eyebrow screen-label" aria-hidden="true"></span></div><p>Each path tracks a skill I’ve practiced.<br>Select a node to see related projects.</p></header>
       <div class="atlas-toolbar" role="group" aria-label="Skill tree controls">
-        <span id="atlas-count" role="status" aria-live="polite">Begin with the core</span>
+        <span id="atlas-count" role="status">Begin with the core</span>
         <button type="button" id="atlas-out" aria-label="Zoom out">−</button><button type="button" id="atlas-in" aria-label="Zoom in">+</button><button type="button" id="atlas-fit">Fit discovered</button><button type="button" id="atlas-unlock">Unlock all</button><button type="button" id="atlas-reset">Start over</button>
       </div>
       <div class="atlas-layout">
         <details class="atlas-legend">
           <summary>Branch signals</summary>
           <div class="atlas-legend-body">
+            <div class="atlas-jump">
+              <select id="atlas-choice" aria-label="Discovered skills"><option value="">Explore by name</option></select>
+              <button type="button" id="atlas-go" disabled>Go</button>
+            </div>
             <p>Highlight a category. Select it again to clear.</p>
             <div class="atlas-legend-options" role="group" aria-label="Highlight a skill category"></div>
             <button type="button" class="atlas-legend-clear">Show all categories</button>
           </div>
         </details>
+        <button class="atlas-skip" type="button">Skip skill map</button>
         <div class="atlas-viewport" tabindex="0" role="region" aria-label="Interactive skill tree. Drag or Shift plus scroll to pan, or use arrow keys. Scroll to change sections. Tab to nodes and press Enter to discover." aria-describedby="atlas-help"><div class="atlas-space"><div class="atlas-world"><svg class="atlas-edges" width="2600" height="2400" aria-hidden="true"></svg><div class="atlas-nodes"></div></div></div></div>
         <aside id="atlas-quests" aria-label="Sidequests on this skill path" hidden>
           <div class="atlas-quest-bar">
@@ -298,17 +307,20 @@
             <button type="button" id="close-skill-path" aria-label="Close skill path">×</button>
           </div>
           <div id="atlas-path" role="group" aria-label="Skill path"></div>
-          <h3 id="atlas-project-label" aria-live="polite"></h3>
+          <h3 id="atlas-project-label" aria-live="polite">Related sidequests</h3>
           <div id="atlas-project-list"></div>
         </aside>
       </div>
-      <footer class="atlas-footer screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><p id="atlas-help">Click to discover · Drag or Shift + scroll to pan · Scroll to change sections · + / − to zoom · Tab + Enter to explore</p></footer>
+      <footer class="atlas-footer screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><p id="atlas-help">
+        <span class="atlas-touch-help">Tap to discover · Drag to pan · Pinch to zoom · Swipe outside the map and Sidequests to change sections</span>
+        <span class="atlas-desktop-help">Click to discover · Drag or Shift + scroll to pan · Scroll to change sections · + / − to zoom · Tab + Enter to explore</span>
+      </p></footer>
       <noscript><p>Enable JavaScript to explore the interactive tree. Skills include Gameplay &amp; Combat, Systems Architecture, Audio &amp; Game Feel, Tools &amp; Optimization, AI &amp; Decision-Making, and Collaboration &amp; Supporting Skills.</p></noscript>
     </section>
 
     <!-- AI assistance: Mission Archive quest menu. OpenAI, ChatGPT/Codex, 2026-12-12.
          Edit the Sidequests in mission-projects.js. Static links keep the log usable without scripts.
-         Stock photo by Luis Villasmil, https://unsplash.com/photos/ITFwHdPEED0 -->
+         See credits.html for project, image and AI credits. -->
     <section id="portfolio" aria-labelledby="portfolio-heading">
       <svg width="0" height="0" aria-hidden="true" class="quest-symbols">
         <symbol id="quest-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-11" stroke-width="2.5"/></symbol>
@@ -441,8 +453,8 @@
               <div class="quest-tabs" role="tablist" aria-label="Prologue parts"></div>
               <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg>Completed</span>
             </div>
-            <article id="quest-prologue-1">
-              <h4><span>Part 1</span> The First Semester</h4>
+            <div class="quest-part" id="quest-prologue-1">
+              <h4><span>Part 1</span> The first semester</h4>
               <p>Get used to living alone in a new country, make friends, and become more media literate. Learn Unity properly and start making games.</p>
               <div class="quest-objective" data-course="CAS 117">
                 <h5><span>Objective 1</span> CAS 117 · Games and Interactivity</h5>
@@ -469,9 +481,9 @@
                   <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
                 </a>
               </div>
-            </article>
-            <article id="quest-prologue-2">
-              <h4><span>Part 2</span> It’s so cold. You’re not ready for this lmao</h4>
+            </div>
+            <div class="quest-part" id="quest-prologue-2">
+              <h4><span>Part 2</span> My first Michigan winter</h4>
               <p>Learn to write production-quality code, build more projects, and play games across different genres to get better at game design.</p>
               <div class="quest-objective" data-course="MI 111">
                 <h5><span>Objective 1</span> MI 111 · Games Literacy</h5>
@@ -499,7 +511,7 @@
                   <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
                 </a>
               </div>
-            </article>
+            </div>
           </div>
           <div class="quest-chapter" id="quest-act-1">
             <h3>
@@ -510,8 +522,8 @@
               <div class="quest-tabs" role="tablist" aria-label="Act 1 parts"></div>
               <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg>Completed</span>
             </div>
-            <article id="quest-act-1-1">
-              <h4><span>Part 1</span> Realize you’re shit at design, lol</h4>
+            <div class="quest-part" id="quest-act-1-1">
+              <h4><span>Part 1</span> Learning to think like a designer</h4>
               <p>Take classes outside my coding comfort zone and learn to be a better designer.</p>
               <div class="quest-objective" data-course="CAS 112">
                 <h5><span>Objective 1</span> CAS 112 · Story, Sound and Motion</h5>
@@ -546,9 +558,9 @@
                   <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
                 </a>
               </div>
-            </article>
-            <article id="quest-act-1-2">
-              <h4><span>Part 2</span> Time to apply what you’ve learned and see if you’ve gotten better</h4>
+            </div>
+            <div class="quest-part" id="quest-act-1-2">
+              <h4><span>Part 2</span> Putting my design skills to the test</h4>
               <p>Take on a challenging class that puts my new design and programming skills to the test.</p>
               <div class="quest-objective" data-course="MI 431">
                 <h5><span>Objective 1</span> MI 431 · Advanced Game Development</h5>
@@ -569,7 +581,7 @@
                   <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
                 </a>
               </div>
-            </article>
+            </div>
           </div>
           <div class="quest-chapter is-current" id="quest-act-2">
             <h3>
@@ -580,11 +592,11 @@
               <div class="quest-tabs" role="tablist" aria-label="Act 2 parts"></div>
               <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg>In progress</span>
             </div>
-            <article id="quest-act-2-1">
-              <h4><span>Part 1</span> Now that you’re happy with your skills, focus on team projects</h4>
-              <p>Get used to working on a team, learn project management and leadership, and bring everyone’s work together into complete, cohesive projects.</p>
+            <div class="quest-part" id="quest-act-2-1">
+              <h4><span>Part 1</span> Building games as a team</h4>
+              <p>Practice leading a team, plan milestones, and bring everyone’s work together in a finished game.</p>
               <p class="quest-pending"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg>In progress</p>
-            </article>
+            </div>
           </div>
           <div class="quest-chapter" id="quest-act-3" data-locked>
             <h3>
@@ -607,7 +619,7 @@
         <div class="project-body">
           <div aria-live="polite" aria-atomic="true">
             <p id="project-context"></p>
-            <h3 id="project-title"></h3>
+            <h3 id="project-title">Sidequest details</h3>
           </div>
           <div class="project-overview">
             <div>
@@ -616,8 +628,8 @@
               <h4>Why I made it</h4>
               <p id="project-why"></p>
             </div>
-            <a id="project-link" target="_blank" rel="noopener noreferrer">
-              <img id="project-image" alt="" width="480" height="300">
+            <a id="project-link" href="https://palash-mathur.itch.io/2d-shooter-final-build" target="_blank" rel="noopener noreferrer">
+              <img id="project-image" src="images/missions/year-1/SideQuest%201.png" loading="lazy" alt="Player ship from 2D Shooter" width="480" height="300">
               <span><b id="project-link-label">View project</b> <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg></span>
               <span class="sr-only">Opens in a new tab</span>
             </a>
@@ -656,7 +668,7 @@
           <p class="contact-terminal-end" aria-hidden="true">NO QUEST TOO SMALL. <span>_</span></p>
         </div>
       </div>
-      <div class="contact-outro screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><p>Thanks for playing.<span>There's always another project.</span></p></div>
+      <div class="contact-outro screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><a class="screen-back" href="credits.html">Site credits</a><p>Thanks for playing.<span>There's always another project.</span></p></div>
     </section>
   </main>
 

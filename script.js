@@ -170,16 +170,19 @@
     if (location.hash !== "#" + section.id) {
       history.pushState(null, "", "#" + section.id);
     }
-    const offset = 0;
+    alignSection(section);
+  }
+
+  function alignSection(section) {
     window.scrollTo({
-      top: Math.max(0, section.getBoundingClientRect().top + window.scrollY - offset),
+      top: section.getBoundingClientRect().top + window.scrollY,
       behavior: "instant"
     });
   }
 
   function finishTransition() {
     shutter.hidden = true;
-    const heading = destination && destination.querySelector("h2");
+    const heading = destination && destination.querySelector("h1, h2");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
@@ -258,7 +261,7 @@
     syncFragment();
   });
 
-  // Section rail, wheel, and in-page links share the transition function.
+  // The section rail, wheel, swipes, and in-page links share the transition function.
   const sections = [...document.querySelectorAll("main > section")];
   const rail = document.createElement("nav");
   rail.className = "section-rail";
@@ -271,8 +274,8 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "section-rail__segment";
-    button.setAttribute("aria-label", "Go to " + section.querySelector("h2").textContent);
-    button.title = section.querySelector("h2").textContent;
+    button.setAttribute("aria-label", "Go to " + section.querySelector("h1, h2").textContent);
+    button.title = section.querySelector("h1, h2").textContent;
     button.addEventListener("click", () => goToSection(index));
     rail.append(button);
     return button;
@@ -303,6 +306,11 @@
       else button.removeAttribute("aria-current");
     });
   }
+  const touchScreen = window.matchMedia("(any-pointer: coarse)");
+  const isZoomed = () => window.visualViewport?.scale > 1;
+  const navigationThreshold = 45;
+  let swipe = null;
+  let panelHeight = sections[0].clientHeight;
   let railFrame = 0;
   window.addEventListener("scroll", () => {
     if (!railFrame) railFrame = requestAnimationFrame(() => {
@@ -310,9 +318,26 @@
       updateRail();
     });
   }, { passive: true });
-  window.addEventListener("resize", updateRail);
+  window.addEventListener("resize", () => {
+    // Rotation and browser toolbars change the height of every preceding screen.
+    // Keep the current section aligned without resetting its own scroll position.
+    const height = sections[0].clientHeight;
+    if (height !== panelHeight && touchScreen.matches) {
+      swipe = null;
+      if (!isZoomed()) alignSection(sections[activeSection]);
+    }
+    panelHeight = height;
+    updateRail();
+  });
   document.addEventListener("portfolio-ready", updateRail);
   updateRail();
+
+  function canScrollWithin(panel, deltaY) {
+    // scrollTop may be fractional even though the heights are rounded.
+    return deltaY > 0
+      ? panel.scrollHeight - panel.clientHeight - panel.scrollTop > 1
+      : panel.scrollTop > 1;
+  }
 
   window.addEventListener("wheel", (event) => {
     // Local controls may consume a gesture; ordinary scrolling still changes sections.
@@ -321,13 +346,10 @@
     if (!event.deltaY || event.target.closest?.("#settings-panel, dialog[open], #atlas-quests")) return;
     // Let each screen finish scrolling before switching sections.
     const panel = event.target.closest?.("main > section");
-    if (panel && !transition && !root.classList.contains("booting")) {
-      const remaining = panel.scrollHeight - panel.clientHeight - panel.scrollTop;
-      if (event.deltaY > 0 ? remaining > 1 : panel.scrollTop > 1) {
-        wheelLockedUntil = performance.now() + 200;
-        wheelAmount = 0;
-        return;
-      }
+    if (panel && !transition && !root.classList.contains("booting") && canScrollWithin(panel, event.deltaY)) {
+      wheelLockedUntil = performance.now() + 200;
+      wheelAmount = 0;
+      return;
     }
     event.preventDefault();
     const now = performance.now();
@@ -340,11 +362,44 @@
     if (now - lastWheel > 180 || Math.sign(wheelAmount) !== Math.sign(event.deltaY)) wheelAmount = 0;
     lastWheel = now;
     wheelAmount += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-    if (Math.abs(wheelAmount) < 45) return;
+    if (Math.abs(wheelAmount) < navigationThreshold) return;
     const next = Math.max(0, Math.min(sections.length - 1, activeSection + Math.sign(wheelAmount)));
     wheelAmount = 0;
     if (next !== activeSection) goToSection(next);
   }, { passive: false });
+
+  // A flick that reaches an edge belongs entirely to the current section.
+  // Only a fresh swipe starting at that edge can move to the next screen.
+  window.addEventListener("touchstart", (event) => {
+    swipe = null;
+    if (event.touches.length !== 1 || event.defaultPrevented || transition ||
+        root.classList.contains("booting") || isZoomed()) return;
+    const panel = event.target.closest?.("main > section");
+    if (!panel || event.target.closest("dialog[open], .atlas-viewport, .atlas-legend, #atlas-quests")) return;
+
+    const atTop = !canScrollWithin(panel, -1);
+    const atBottom = !canScrollWithin(panel, 1);
+    if (!atTop && !atBottom) return;
+    const { clientX, clientY } = event.touches[0];
+    swipe = { panel, atTop, atBottom, clientX, clientY };
+  }, { passive: true });
+
+  window.addEventListener("touchcancel", () => { swipe = null; }, { passive: true });
+  window.addEventListener("touchend", (event) => {
+    const start = swipe;
+    swipe = null;
+    if (!start || event.touches.length || event.defaultPrevented ||
+        start.panel !== sections[activeSection] || isZoomed()) return;
+
+    const touch = event.changedTouches[0];
+    const dy = start.clientY - touch.clientY;
+    const dx = start.clientX - touch.clientX;
+    if (Math.abs(dy) < navigationThreshold || Math.abs(dy) <= Math.abs(dx)) return;
+    if (dy > 0 ? !start.atBottom : !start.atTop) return;
+    if (canScrollWithin(start.panel, dy)) return;
+    goToSection(activeSection + Math.sign(dy));
+  }, { passive: true });
+  root.classList.add("section-swipes");
 
   let welcomeEntrance;
   function animateWelcome() {
@@ -405,7 +460,7 @@
     const entry = [...codex.querySelectorAll(".codex-entry")]
       .find(panel => getComputedStyle(panel).display !== "none");
     const elements = [
-      codex.querySelector("h2"),
+      codex.querySelector("h1, h2"),
       codex.querySelector(".codex-navigation"),
       entry,
       codex.querySelector(":scope > p")

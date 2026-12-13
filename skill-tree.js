@@ -62,7 +62,6 @@
     updateBranchFocus();
   });
   let scale = .85;
-  let selected = 'core';
   let pan = {x: 0, y: 0};
   function positionWorld() {
     world.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${scale})`;
@@ -91,7 +90,6 @@
     nodes.filter(n => n.parents?.includes(node.id)).forEach(n => visible.add(n.id));
   }
   function selectNode(node) {
-    selected = node.id;
     section.dispatchEvent(new CustomEvent('skill-selected', { detail: node.id }));
   }
   function activate(node) {
@@ -99,7 +97,7 @@
     discover(node);
     render();
     selectNode(node);
-    if (fresh) fit();
+    if (fresh) fit(node);
   }
 
   // Opening a Sidequest's skill follows the same path as exploring from the core.
@@ -113,7 +111,27 @@
     zoom(.95, node);
     layer.querySelector('[data-id="' + node.id + '"]').focus({ preventScroll: true });
   });
+  // Provide the same controls by name even when the map is zoomed far out.
+  const choice = legend.querySelector('#atlas-choice');
+  const go = legend.querySelector('#atlas-go');
+  choice.addEventListener('change', () => { go.disabled = !choice.value; });
+  go.addEventListener('click', () => {
+    const node = byId.get(choice.value);
+    if (!node || !visible.has(node.id)) return;
+    focusedBranch = null;
+    legend.open = false;
+    activate(node);
+    zoom(.85, node);
+    layer.querySelector('[data-id="' + node.id + '"]').focus({ preventScroll: true });
+  });
   function render() {
+    if (choice.options.length !== visible.size + 1) {
+      const options = nodes.filter(node => visible.has(node.id))
+        .sort((a, b) => a.title.localeCompare(b.title))
+        .map(node => new Option(node.kind === 'core' ? 'PM · ' + node.title : node.title, node.id));
+      choice.replaceChildren(choice.options[0], ...options);
+      go.disabled = true;
+    }
     const revealed = [];
     const existingEdges = new Set([...edges.querySelectorAll('.atlas-edge')].map(path => path.dataset.parent + ':' + path.dataset.child));
     const newPaths = [];
@@ -135,13 +153,13 @@
           if (suppressClick) { event.preventDefault(); return; }
           activate(node);
         });
-        button.addEventListener('focus', () => { if (button.matches(':focus-visible')) { selected = node.id; center(node); } });
+        button.addEventListener('focus', () => { if (button.matches(':focus-visible')) center(node); });
         layer.append(button);
         revealed.push(button);
       }
       button.classList.toggle('is-active', active.has(node.id));
       button.setAttribute('aria-pressed', String(active.has(node.id)));
-      button.setAttribute('aria-label', node.title + (active.has(node.id) ? '. Explored.' : '. Discover skill and connected paths.'));
+      button.setAttribute('aria-label', (node.kind === 'core' ? 'PM · ' : '') + node.title + (active.has(node.id) ? '. Explored.' : '. Discover skill and connected paths.'));
     });
     edges.replaceChildren();
     nodes.filter(n => visible.has(n.id)).forEach(node => {
@@ -187,25 +205,43 @@
       world.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     }
   });
-  function center(node) {
-    pan = {x: viewport.clientWidth / 2 - node.x * scale, y: viewport.clientHeight / 2 - node.y * scale};
+  function center(node, offset = {x: 0, y: 0}) {
+    pan = {x: offset.x - node.x * scale, y: offset.y - node.y * scale};
     positionWorld();
   }
-  function zoom(next, point) {
-    const target = point || {x: (viewport.clientWidth / 2 - pan.x) / scale, y: (viewport.clientHeight / 2 - pan.y) / scale};
+  function zoom(next, point, offset) {
+    const target = point || {x: -pan.x / scale, y: -pan.y / scale};
     scale = Math.max(.12, Math.min(1.5, next));
-    world.style.setProperty("--node-boost", Math.min(1.6, 1 / scale));
-    center(target);
+    world.style.setProperty("--node-boost", Math.min(2.1, 1 / scale));
+    center(target, offset);
   }
-  function fit() {
+  function fit(node) {
+    // On narrow screens frame the new branch below the legend. Fit discovered
+    // still offers an overview, and all visible nodes remain available by name.
+    if (node && node.kind !== 'core' && viewport.clientWidth < 660) {
+      const group = [node, ...children(node.id)];
+      const xs = group.map(n => n.x), ys = group.map(n => n.y);
+      const left = Math.min(...xs), right = Math.max(...xs);
+      const top = Math.min(...ys), bottom = Math.max(...ys);
+      legend.open = false;
+      const inset = legend.offsetTop + legend.offsetHeight;
+      const ratio = Math.min((viewport.clientWidth - 84) / Math.max(1, right - left),
+        (viewport.clientHeight - inset - 84) / Math.max(1, bottom - top));
+      const size = Math.min(.85, Math.max(.375, ratio));
+      zoom(size, {x: (left + right) / 2, y: (top + bottom) / 2 - inset / (2 * size)});
+      return;
+    }
     const shown = nodes.filter(n => visible.has(n.id));
     const minX = Math.min(...shown.map(n => n.x)) - 160, maxX = Math.max(...shown.map(n => n.x)) + 160;
     const minY = Math.min(...shown.map(n => n.y)) - 130, maxY = Math.max(...shown.map(n => n.y)) + 130;
-    zoom(Math.min(.9, viewport.clientWidth / (maxX-minX), viewport.clientHeight / (maxY-minY)), {x:(minX+maxX)/2, y:(minY+maxY)/2});
+    const inset = legend.open && viewport.clientWidth >= 660 ? legend.offsetLeft + legend.offsetWidth : 0;
+    const size = Math.min(.9, (viewport.clientWidth - inset) / (maxX - minX),
+      viewport.clientHeight / (maxY - minY));
+    zoom(size, {x: (minX + maxX) / 2 - inset / (2 * size), y: (minY + maxY) / 2});
   }
   section.querySelector('#atlas-in').addEventListener('click', () => zoom(scale * 1.25));
   section.querySelector('#atlas-out').addEventListener('click', () => zoom(scale / 1.25));
-  section.querySelector('#atlas-fit').addEventListener('click', fit);
+  section.querySelector('#atlas-fit').addEventListener('click', () => fit());
   section.querySelector('#atlas-unlock').addEventListener('click', () => {
     nodes.forEach(node => { active.add(node.id); visible.add(node.id); });
     render();
@@ -217,7 +253,12 @@
     selectNode(byId.get('core'));
     render(); zoom(.85, byId.get('core'));
   });
+  section.querySelector('.atlas-skip').addEventListener('click', () => {
+    const next = section.querySelector('#atlas-quests:not([hidden]) button:not([hidden]), .atlas-footer a');
+    next.focus();
+  });
   viewport.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom(scale * 1.25); }
     if (event.key === '-') { event.preventDefault(); zoom(scale / 1.25); }
     if (event.target === viewport && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) {
@@ -227,36 +268,91 @@
       positionWorld();
     }
   });
-  let drag;
+  const pointers = new Map();
+  let gesture;
   let suppressClick = false;
+
+  function startPan(pointer) {
+    gesture = {x: pointer.clientX, y: pointer.clientY, pan: {...pan}};
+  }
+  function captureGesture() {
+    suppressClick = true;
+    for (const id of pointers.keys()) viewport.setPointerCapture(id);
+    viewport.classList.add('is-dragging');
+  }
+  function measurePinch() {
+    const [a, b] = pointers.values();
+    return {
+      x: (a.clientX + b.clientX) / 2,
+      y: (a.clientY + b.clientY) / 2,
+      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+    };
+  }
+
   viewport.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (event.button !== 0 || pointers.size >= 2) return;
+    const [first] = pointers.values();
+    if (!first && !event.isPrimary) return;
+    if (first && (first.pointerType !== 'touch' || event.pointerType !== 'touch')) return;
     // Keep pointer focus from scrolling the page to transformed node bounds.
     event.preventDefault();
-    suppressClick = false;
-    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, pan: {...pan}, moved: false};
+    pointers.set(event.pointerId, event);
+    if (!first) {
+      // Keep mouse releases outside the map from leaving a pending drag.
+      if (event.pointerType === 'mouse') event.target.setPointerCapture(event.pointerId);
+      suppressClick = false;
+      startPan(event);
+      return;
+    }
+
+    // Hold the same map point under the moving midpoint of both fingers.
+    const {x, y, distance} = measurePinch();
+    const bounds = viewport.getBoundingClientRect();
+    const cx = bounds.left + bounds.width / 2;
+    const cy = bounds.top + bounds.height / 2;
+    gesture = {
+      cx, cy, scale, distance: Math.max(1, distance),
+      anchor: {x: (x - cx - pan.x) / scale, y: (y - cy - pan.y) / scale}
+    };
+    captureGesture();
   });
   viewport.addEventListener('pointermove', event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-    drag.moved = true;
-    suppressClick = true;
-    viewport.setPointerCapture(event.pointerId);
-    viewport.classList.add('is-dragging');
-    pan = {x: drag.pan.x + dx, y: drag.pan.y + dy};
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, event);
+    if (pointers.size === 2) {
+      const {x, y, distance} = measurePinch();
+      zoom(gesture.scale * distance / gesture.distance, gesture.anchor,
+        {x: x - gesture.cx, y: y - gesture.cy});
+      return;
+    }
+
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    if (!suppressClick) {
+      if (Math.hypot(dx, dy) < 5) return;
+      captureGesture();
+    }
+    pan = {x: gesture.pan.x + dx, y: gesture.pan.y + dy};
     positionWorld();
   });
-  const endDrag = event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    drag = null;
+  function endGesture(event) {
+    if (!pointers.delete(event.pointerId)) return;
+    if (pointers.size) {
+      // Lifting either finger resumes panning at the current zoom without a jump.
+      const [remaining] = pointers.values();
+      startPan(remaining);
+      return;
+    }
+    gesture = null;
     viewport.classList.remove('is-dragging');
     // The click following a drag must not discover a node underneath it.
-    setTimeout(() => { suppressClick = false; }, 0);
-  };
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-  viewport.addEventListener('lostpointercapture', endDrag);
+    setTimeout(() => { if (!pointers.size) suppressClick = false; }, 0);
+  }
+  viewport.addEventListener('pointerup', endGesture);
+  viewport.addEventListener('pointercancel', endGesture);
+  viewport.addEventListener('lostpointercapture', event => {
+    // The touched child loses its implicit capture when the viewport takes over.
+    if (event.target === viewport) endGesture(event);
+  });
   viewport.addEventListener('wheel', event => {
     // Reserve Shift + scroll for map panning; plain scroll belongs to section navigation.
     if (!event.shiftKey || event.ctrlKey || event.metaKey) return;
@@ -267,6 +363,5 @@
     positionWorld();
   }, {passive: false});
   render(); zoom(.85, byId.get('core'));
-  new ResizeObserver(() => center(byId.get(selected))).observe(viewport);
 })();
 

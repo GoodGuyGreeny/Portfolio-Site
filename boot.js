@@ -80,7 +80,7 @@
     const complete = () => {
       cleanup();
       if (skipHadFocus) {
-        const heading = document.querySelector("main .is-target")?.closest("main > section")?.querySelector("h2") || document.querySelector("#home h2");
+        const heading = document.querySelector("main .is-target")?.closest("main > section")?.querySelector("h1, h2") || document.querySelector("#home-heading");
         if (heading) {
           heading.setAttribute("tabindex", "-1");
           heading.focus({ preventScroll: true });
@@ -111,7 +111,7 @@
       finish(true);
       return;
     }
-    surfaces = [...document.querySelectorAll("body > header, body > main, body > footer")]
+    surfaces = [...document.querySelectorAll("body > header, body > main, body > footer, body > .section-rail")]
       .map(element => ({ element, inert: element.inert }));
     surfaces.forEach(({ element }) => { element.inert = true; });
     overlay = document.createElement("div");

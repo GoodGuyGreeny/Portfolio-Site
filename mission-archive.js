@@ -21,17 +21,18 @@
       tab.append(...label.cloneNode(true).childNodes);
       label.classList.add("sr-only");
       if (vertical) {
-        const caption = [...tab.querySelector(".quest-caption").children];
         const status = panel.querySelector(".quest-status")?.textContent;
-        const name = caption.map(part => part.textContent);
-        if (status) name.push(status);
-        tab.setAttribute("aria-label", name.join(", "));
         if (panel.classList.contains("is-current")) {
           tab.classList.add("is-current");
           const progress = document.createElement("span");
           progress.className = "year-status";
-          progress.textContent = status;
+          progress.textContent = " " + status;
           tab.querySelector(".year-number").append(progress);
+        } else if (status) {
+          const state = document.createElement("span");
+          state.className = "sr-only";
+          state.textContent = " " + status;
+          tab.append(state);
         }
       }
       panel.setAttribute("role", "tabpanel");
@@ -69,7 +70,7 @@
   }
 
   for (const chapter of chapters) {
-    const parts = [...chapter.querySelectorAll("article")];
+    const parts = [...chapter.querySelectorAll(".quest-part")];
     if (parts.length) setupTabs(chapter.querySelector(".quest-tabs"), parts, "h4 > span");
   }
   setupTabs(archive.querySelector(".quest-years"), chapters, "h3");
@@ -192,8 +193,10 @@
   // Keep the current row in view, even after paging through a long class list.
   function focusRow(entry) {
     const box = entry.row.getBoundingClientRect();
-    if (box.top < 56 || box.bottom > window.innerHeight - 8) {
-      archive.scrollTop += box.top - (archive.clientHeight - box.height) / 2;
+    const footer = archive.querySelector(".quest-footer").getBoundingClientRect();
+    const limit = box.left < footer.right ? footer.top : archive.clientHeight;
+    if (box.top < 56 || box.bottom > limit - 8) {
+      archive.scrollTop += box.top - (limit - box.height) / 2;
     }
     entry.row.focus({ preventScroll: true });
   }
@@ -221,7 +224,7 @@
 
   // Jump back through the actual year and semester tabs, including from a different project.
   function visitProject(entry) {
-    const part = entry.row.closest("article");
+    const part = entry.row.closest(".quest-part");
     const chapter = part.closest(".quest-chapter");
     selectPanel.get(chapter)();
     selectPanel.get(part)();

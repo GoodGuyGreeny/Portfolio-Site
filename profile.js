@@ -34,6 +34,8 @@
     if (request !== selection) return;
     if (photoAnimation) photoAnimation.kill();
     buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    portrait.width = image.naturalWidth;
+    portrait.height = image.naturalHeight;
     portrait.src = image.src;
     portrait.alt = "Palash Mathur, portrait photo " + number;
     profile.querySelector(".portrait-id").textContent = "PM_0" + number + " / VISUAL RECORD";

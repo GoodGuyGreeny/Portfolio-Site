@@ -1,11 +1,11 @@
 /* The terminal screens follow Mission Archive's type scale and safe area.
    All interference is static and decorative, leaving the text layer intact. */
 main > section:not(#portfolio) {
-  --gutter: max(clamp(2.2rem, 6vw, 7rem), (100vw - 90rem) / 2);
+  --gutter: 1rem;
   --display: "Chakra Petch", "Segoe UI", sans-serif;
   --space: clamp(1rem, 2.7svh, 2rem);
-  --column-gap: clamp(2rem, 5vw, 5.5rem);
-  --heading-size: clamp(2.6rem, min(4.9vw, 7.4svh), 5.25rem);
+  --column-gap: 1.5rem;
+  --heading-size: clamp(1.9rem, 8.8vw, 2.8rem);
   --line: color-mix(in srgb, var(--color-muted) 29%, transparent);
   --trace: color-mix(in srgb, var(--color-green-primary) 38%, transparent);
   --glass: color-mix(in srgb, var(--color-text) 2%, transparent);
@@ -21,7 +21,7 @@ main > section:not(#portfolio) {
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  padding: var(--top) var(--gutter) var(--bottom);
+  padding: var(--top) 1.8rem var(--bottom) var(--gutter);
   border: 0;
   background:
     repeating-linear-gradient(transparent 0 3px, var(--glass) 3px 4px),
@@ -49,7 +49,7 @@ main > section:not(#portfolio)::before {
   background-repeat: no-repeat;
   box-shadow: inset 0 0 2.5rem var(--shadow), inset 0 0 6px var(--line);
 }
-main > section:not(#portfolio) h2 {
+main > section:not(#portfolio) :is(h1,h2) {
   padding: 0;
   margin: 0;
   border: 0;
@@ -156,8 +156,8 @@ main > section:not(#portfolio) :is(button,a):focus-visible {
   opacity: .4;
 }
 .home-title-card {
-  margin-block: auto;
-  padding-block: var(--space);
+  margin: 0;
+  padding: 0;
   position: relative;
 }
 #home .home-kicker, .home-hud {
@@ -247,8 +247,8 @@ main > section:not(#portfolio) :is(button,a):focus-visible {
 /* Navigation and communications share a directory of linked records. */
 .welcome-layout, .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
-  gap: var(--column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
   align-items: start;
   margin-block: auto;
   padding-block: var(--space);
@@ -357,6 +357,7 @@ main a:is(:hover,:focus-visible) .menu-symbol::before { color: var(--green); bor
 .contact-terminal-end span { color: var(--green); }
 .contact-signature h3 { margin: 0; font-size: 1.35rem; letter-spacing: 0; }
 .contact-signature p { margin: .2rem 0 0; font: 500 1rem/1.45 Rajdhani, sans-serif; letter-spacing: 0; }
+.contact-outro { flex-wrap: wrap; }
 .contact-outro p { text-align: right; margin: 0; color: var(--color-text); font: 600 1rem var(--display); }
 .contact-outro p span { display: block; font: 500 .95rem Rajdhani, sans-serif; color: var(--color-muted); margin-top: .25rem; }
 
@@ -364,7 +365,7 @@ main a:is(:hover,:focus-visible) .menu-symbol::before { color: var(--green); bor
 /* Profile. The frame follows each photograph without cropping it. */
 .dossier-grid {
   display: grid;
-  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--column-gap);
   align-items: start;
 }
@@ -474,8 +475,8 @@ main a:is(:hover,:focus-visible) .menu-symbol::before { color: var(--green); bor
 /* The Codex uses a vertical log on wide screens, tabs on phones. */
 main #what-i-love:not(#portfolio) {
   display: grid;
-  grid-template-columns: minmax(17rem, 30%) minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto auto 1fr auto;
   align-items: start;
   column-gap: var(--column-gap);
 }
@@ -525,8 +526,8 @@ main #what-i-love:not(#portfolio) {
 .codex-navigation a:is([aria-current],:hover,:focus-visible) .archive-index { color: var(--green); }
 .codex-navigation a:not([aria-current],:hover,:focus-visible) .screen-icon { visibility: hidden; }
 .codex-entry {
-  grid-column: 2;
-  grid-row: 2;
+  grid-column: 1;
+  grid-row: 3;
   padding: 0;
   margin: 0;
   border: none;
@@ -534,7 +535,8 @@ main #what-i-love:not(#portfolio) {
   box-shadow: none;
 }
 .codex-entry:not(.is-target), .codex-entry > p:last-child { display: none; }
-#what-i-love:not(:has(.codex-entry.is-target)) #love-gaming { display: block; }
+#what-i-love:not(:has(.codex-entry.is-target, .codex-entry:target)) #love-gaming,
+#what-i-love:not(:has(.codex-entry.is-target)) .codex-entry:target { display: block; }
 .codex-entry h3 {
   font-size: clamp(1.8rem, min(3vw, 5svh), 3rem);
   letter-spacing: -.035em;
@@ -575,6 +577,33 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
 #skills .atlas-heading { height: auto; margin-bottom: var(--space); text-align: left; }
 #skills .atlas-heading > p { font-size: 1.05rem; text-align: right; }
 #skills .atlas-eyebrow { margin-top: .85rem; }
+#skills .atlas-jump { display: flex; gap: .4rem; margin-bottom: .7rem; }
+#skills .atlas-jump :is(select, button) {
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: .4rem;
+  color-scheme: dark;
+  color: #f4eeef;
+  background: #1b0c11;
+  border: 1px solid #89414d;
+  font: inherit;
+}
+#skills .atlas-jump select { flex: 1; }
+#skills .atlas-jump button { min-width: 2.5rem; color: #63e697; }
+#skills .atlas-jump button:disabled { opacity: .6; }
+#skills .atlas-jump :focus-visible { outline: 2px solid #63e697; outline-offset: 1px; }
+#skills .atlas-skip {
+  position: absolute;
+  z-index: 25;
+  top: .5rem;
+  left: .5rem;
+  background: var(--color-panel);
+  color: var(--color-green-primary);
+  border: 1px solid currentColor;
+  padding: .7rem 1rem;
+  font: 600 .92rem var(--display);
+}
+#skills .atlas-skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; }
 #skills .atlas-toolbar { margin-bottom: .8rem; }
 #skills .atlas-toolbar > span { font: 500 .93rem var(--display); color: var(--green); }
 #skills .atlas-toolbar button { min-height: 2.65rem; font-weight: 600; }
@@ -609,6 +638,39 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
 #skills .atlas-legend-clear { border-color: transparent; border-top-color: #632836; }
 #skills .atlas-footer #atlas-help { max-width: none; font-size: .9rem; text-align: right; }
 
+/* Start with a single column, then give each screen room for its second panel. */
+@media (min-width: 651px) {
+  main > section:not(#portfolio) {
+    --gutter: 2rem;
+    --column-gap: 3.5vw;
+    --heading-size: clamp(2.6rem, min(4.9vw, 7.4svh), 5.25rem);
+    padding-right: var(--gutter);
+  }
+  .dossier-grid { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+  .welcome-layout, .contact-layout { gap: 2rem; padding-block: var(--space); }
+}
+@media (min-width: 851px) {
+  main > section:not(#portfolio) { --gutter: 4vw; }
+  .welcome-layout, .contact-layout {
+    grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+    margin-block: auto;
+    gap: var(--column-gap);
+  }
+  .dossier-grid { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+  main #what-i-love:not(#portfolio) {
+    grid-template-columns: minmax(17rem, 30%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+  .codex-entry { grid-column: 2; grid-row: 2; }
+}
+@media (min-width: 1101px) {
+  main > section:not(#portfolio) {
+    --gutter: max(clamp(2.2rem, 6vw, 7rem), (100vw - 90rem) / 2);
+    --column-gap: clamp(2rem, 5vw, 5.5rem);
+  }
+  .dossier-grid { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+}
+
 /* Match the Archive's compact laptop and tablet breakpoints. */
 @media (max-height: 810px) and (min-width: 851px) {
   main > section:not(#portfolio) { --top: 1.65rem; --space: 1rem; --bottom: .5rem; }
@@ -619,14 +681,11 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
   #about .portrait-stage { --portrait-height: min(48svh, 31vw); }
 }
 @media (max-width: 1100px) {
-  main > section:not(#portfolio) { --gutter: 4vw; --column-gap: 3.5vw; }
   #what-i-love .codex-navigation a { padding-inline: 1.15rem; font-size: 1.2rem; }
-  .dossier-grid { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
   #skills .atlas-heading > p { margin-right: 3.5rem; }
 }
 @media (max-width: 850px) {
-  main > section:not(#portfolio) { --gutter: 2rem; --space: 1.1rem; --top: 1.5rem; }
-  .welcome-layout, .contact-layout { grid-template-columns: 1fr; gap: 2rem; margin: 0; }
+  main > section:not(#portfolio) { --space: 1.1rem; --top: 1.5rem; }
   main :is(.welcome-eyebrow,.contact-eyebrow) { margin-top: 1rem; }
   .welcome-emblem, .contact-signature { margin-top: 1.25rem; }
   .welcome-copy, .contact-copy { font-size: 1.15rem; }
@@ -634,8 +693,6 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
   #welcome .menu-option { min-height: 5.25rem; }
   #contact .contact-terminal a { min-height: 6.5rem; }
   #what-i-love .screen-heading, main .screen-heading { margin-bottom: 1.8rem; }
-  main #what-i-love:not(#portfolio) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 1fr auto; }
-  .codex-entry { grid-column: 1; grid-row: 3; }
   #what-i-love .codex-navigation ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -648,25 +705,17 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
   #love-gaming .codex-carousel { --cover-height: min(40vw, 27svh); }
   #love-music .codex-carousel { --cover-height: min(50vw, 25svh); }
   .codex-carousel { --cover-height: clamp(9rem, 27svh, 18rem); }
-  .dossier-grid { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
   .portrait-selector { gap: .25rem; }
   .dossier-facts > div { grid-template-columns: 5.5rem 1fr; }
   #skills .atlas-toolbar { gap: .4rem; }
   #skills .atlas-footer { flex-wrap: wrap-reverse; gap: .35rem; }
   #skills .atlas-footer #atlas-help { font-size: .82rem; text-align: left; }
-  #skills .atlas-layout:has(#atlas-quests:not([hidden])) { min-height: 27rem; }
 }
 @media (max-width: 650px) {
-  main > section:not(#portfolio) {
-    --gutter: 1rem;
-    --heading-size: clamp(1.9rem, 8.8vw, 2.8rem);
-    padding-right: 1.8rem;
-  }
   main .screen-heading { gap: .85rem; }
   main .screen-heading h2 { padding-right: 4.5rem; }
   main .screen-label, #skills .atlas-eyebrow { font-size: .65rem; gap: .5rem; letter-spacing: .09em; }
   main .screen-footer, #skills .atlas-footer { padding-top: .9rem; }
-  .welcome-layout, .contact-layout { padding: 0; gap: 1.6rem; }
   .welcome-copy, .contact-copy { max-width: none; font-size: 1.04rem; }
   .menu-footer { display: none; }
   .welcome-emblem { display: none; }
@@ -688,8 +737,9 @@ main #skills.skill-atlas { overflow-y: auto; justify-content: flex-start; }
   .contact-signature h3 { font-size: 1.1rem; }
   .contact-channel-label { font-size: .64rem; }
   .contact-outro p { font-size: .84rem; }
+  main .screen-footer { flex-wrap: wrap; gap: .15rem .75rem; }
+  .contact-outro p { width: 100%; }
   .contact-outro p span { display: none; }
-  .dossier-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   #about .portrait-stage { --portrait-height: clamp(10rem, 27svh, 17rem); height: calc(var(--portrait-height) + 2.5rem); }
   .dossier-visual { display: grid; grid-template-columns: minmax(0, 1fr) 19%; gap: .65rem; }
   .portrait-selector { flex-direction: column; gap: .4rem; margin: 0; }

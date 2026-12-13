@@ -1,0 +1,9 @@
+# Local Netlify configuration and tooling
+.netlify/
+node_modules/
+*.log
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

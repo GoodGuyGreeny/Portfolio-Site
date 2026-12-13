@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <title>PM</title>
+  <rect width="40" height="40" rx="5" fill="#10090d"/>
+  <path fill="#63e697" fill-rule="evenodd" d="M4 10h12l2 2v10l-2 2H8v6H4zm4 4v6h6v-6zM21 10h4l4 8 4-8h4v20h-4V18l-4 8-4-8v12h-4z"/>
+  <path d="M4 34h12" stroke="#f56b76" stroke-width="2"/>
+</svg>

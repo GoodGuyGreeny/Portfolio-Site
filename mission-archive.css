@@ -323,7 +323,7 @@
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
-.quest-chapter article > p { font-size: clamp(1.1rem, 1.3vw, 1.35rem); max-width: 80ch; text-wrap: pretty; }
+.quest-chapter .quest-part > p { font-size: clamp(1.1rem, 1.3vw, 1.35rem); max-width: 80ch; text-wrap: pretty; }
 .quest-objective { margin-top: var(--space); }
 #portfolio .quest-objective h5 {
   display: flex;
@@ -399,18 +399,18 @@
 .quest-footer span { font-size: 1.25rem; }
 #portfolio .quest-footer a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
-  .quest-chapter article[role="tabpanel"] { animation: reveal-quest 220ms ease-out; }
+  .quest-chapter .quest-part[role="tabpanel"] { animation: reveal-quest 220ms ease-out; }
   @keyframes reveal-quest { from { opacity: 0; transform: translateY(5px); } }
 }
 
 /* Keep a three-objective semester compact on laptop displays. */
 @media (min-width: 851px) {
-  .quest-chapter article:has(.quest-objective:nth-of-type(3)) {
+  .quest-chapter .quest-part:has(.quest-objective:nth-of-type(3)) {
     --space: clamp(0.65rem, 1.6svh, 1.1rem);
   }
-  .quest-chapter article:has(.quest-objective:nth-of-type(3)) .sidequest img { width: 6rem; }
-  #portfolio article:has(.quest-objective:nth-of-type(3)) .sidequest { padding-block: 0.45rem; }
-  #portfolio article:has(.quest-objective:nth-of-type(3)) h5 { margin-bottom: 0.4rem; }
+  .quest-chapter .quest-part:has(.quest-objective:nth-of-type(3)) .sidequest img { width: 6rem; }
+  #portfolio .quest-part:has(.quest-objective:nth-of-type(3)) .sidequest { padding-block: 0.45rem; }
+  #portfolio .quest-part:has(.quest-objective:nth-of-type(3)) h5 { margin-bottom: 0.4rem; }
   /* Act 1 opens with six Sidequests across three objectives. */
   #portfolio #quest-act-1-1 .project-row {
     min-height: clamp(2.25rem, 4.4svh, 3.8rem);
