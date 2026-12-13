@@ -4,12 +4,10 @@
  * Developed iteratively from the portfolio owner's requests and feedback.
  */
 /* Scoped atlas replaces the previous placeholder grid without affecting other screens. */
-#skills.skill-atlas { display:flex; flex-direction:column; align-items:stretch; gap:12px; padding:48px clamp(16px,3vw,48px) 18px; text-align:left; isolation:isolate; overflow:hidden; }
 #skills.skill-atlas::before, #skills.skill-atlas::after { content:none; display:none; }
 #skills.skill-atlas > * { grid-area:auto; min-width:0; }
 #skills .atlas-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; position:static; background:none; border:0; padding:0; box-shadow:none; width:auto; }
 #skills .atlas-eyebrow { color:var(--color-muted); font:500 11px 'Chakra Petch',sans-serif; letter-spacing:.16em; margin:0 0 8px; }
-#skills #skills-heading { border:0; padding:0; margin:0; color:var(--color-text); font-size:clamp(24px,3vw,40px); line-height:1.1; }
 #skills .atlas-heading > p { margin:0; color:var(--color-muted); font-size:15px; line-height:1.4; }
 #skills .atlas-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
 #skills .atlas-toolbar > span { margin-right:auto; color:var(--color-muted); font-size:13px; }
@@ -57,3 +55,148 @@
 #skills .atlas-node--skill .atlas-label { font-size:14px; margin-top:9px; }
 
 #skills .atlas-heading, #skills .atlas-toolbar, #skills .atlas-footer { flex-shrink:0; }
+
+/* Fixed map legend: branch signals remain usable while the world is panned. */
+#skills .atlas-layout { position:relative; }
+#skills .atlas-legend {
+  position:absolute; top:12px; left:12px; z-index:20;
+  width:min(260px, calc(100% - 24px)); box-sizing:border-box;
+  max-height:calc(100% - 24px); overflow-y:auto;
+  border:1px solid #766345; border-left:3px solid #c4a56b;
+  background:#151118f2; color:#f1e8da; box-shadow:0 8px 24px #0005;
+  font:500 12px/1.4 'Chakra Petch',sans-serif;
+}
+#skills .atlas-legend summary { padding:12px; cursor:pointer; color:#e5c27a; letter-spacing:.08em; }
+#skills .atlas-legend summary:focus-visible { outline:2px solid #e5c27a; outline-offset:-3px; }
+#skills .atlas-legend-body { padding:0 10px 10px; }
+#skills .atlas-legend-body p { color:#c6bacb; font-size:11px; margin:0 0 8px; }
+#skills .atlas-legend-options { display:flex; flex-direction:column; gap:4px; }
+#skills .atlas-legend-option, #skills .atlas-legend-clear {
+  display:flex; align-items:center; gap:9px; width:100%; min-height:36px;
+  padding:7px 8px; box-sizing:border-box; border:1px solid transparent;
+  background:transparent; color:#f1e8da; font:inherit; text-align:left; cursor:pointer;
+}
+#skills .atlas-legend-signal { width:8px; height:8px; flex:0 0 auto; border:1px solid var(--branch-color); transform:rotate(45deg); }
+#skills .atlas-legend-option:hover { background:#ffffff0a; }
+#skills .atlas-legend-option[aria-pressed="true"] { border-color:var(--branch-color); background:#ffffff0d; color:var(--branch-color); }
+#skills .atlas-legend-option[aria-pressed="true"] .atlas-legend-signal { background:var(--branch-color); box-shadow:0 0 8px var(--branch-color); }
+#skills .atlas-legend-clear { justify-content:center; margin-top:8px; border-top-color:#504432; color:#e5c27a; }
+#skills .atlas-legend-clear:disabled { opacity:.45; cursor:default; }
+#skills .atlas-toolbar button:disabled { opacity:.5; cursor:default; }
+#skills .atlas-node { transition:opacity 180ms ease; }
+#skills .atlas-node.is-muted { opacity:.16; }
+#skills .atlas-node.is-muted:focus-visible { opacity:1; }
+#skills .atlas-edge.is-muted { opacity:.06; }
+@media(max-width:800px) {
+  #skills .atlas-legend { width:min(240px, calc(100% - 24px)); }
+}
+
+/* Sidequests are scoped to the selected skill and its descendants. */
+#skills .atlas-layout:has(#atlas-quests:not([hidden])) {
+  grid-template-columns: minmax(0,1fr) clamp(18rem, 27vw, 24rem);
+}
+#skills .atlas-node.is-linked { z-index: 5; }
+#skills .atlas-node.is-linked .atlas-label { opacity: 1; visibility: visible; }
+#skills .atlas-node.is-linked .atlas-emblem { outline: 2px solid var(--node-color); outline-offset: 8px; }
+#skills #atlas-quests {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1rem;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-background-secondary);
+  color: var(--color-text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  font: 500 0.85rem/1.35 'Chakra Petch', sans-serif;
+}
+#atlas-quests .atlas-quest-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 0.4rem;
+  background: var(--color-background-secondary);
+}
+#skills #atlas-quests button {
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  min-height: 44px;
+}
+#skills #atlas-quests #return-project { color: var(--color-green-primary); font-weight: 600; }
+#skills #atlas-quests #return-project:hover { text-decoration: underline; }
+#skills #atlas-quests #close-skill-path {
+  margin-left: auto;
+  width: 44px;
+  text-align: center;
+  font-size: 1.55rem;
+}
+#skills #atlas-quests #close-skill-path:hover { color: var(--color-red-primary); }
+#skills #atlas-quests .atlas-path-node, #skills #atlas-quests .atlas-project {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  align-content:center;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  overflow-wrap:anywhere;
+}
+#skills #atlas-quests .atlas-path-node { padding-left: 2rem; }
+#atlas-quests .atlas-path-node::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  width: 0.48rem;
+  height: 0.48rem;
+  transform: translateY(-50%) rotate(45deg);
+  border: 1px solid currentColor;
+}
+#skills #atlas-quests .atlas-path-node[aria-pressed="true"] {
+  border-color: var(--color-green-primary);
+  background: var(--color-panel);
+  color: var(--color-green-primary);
+}
+#atlas-quests .atlas-path-node[aria-pressed="true"]::before { background: currentColor; }
+#atlas-quests .atlas-path-node span, #atlas-quests .atlas-project small { font-size: 0.75rem; color: var(--color-muted); }
+#skills #atlas-project-label { margin: 1.2rem 0 0.6rem; font-size: 1rem; }
+#skills #atlas-quests .atlas-project {
+  background: var(--color-panel);
+  border-color: var(--color-border);
+  box-shadow: inset 3px 0 var(--color-red-primary);
+  padding-right: 1.85rem;
+  margin-top: 0.4rem;
+}
+#atlas-quests .atlas-project::after {
+  content: "›";
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: var(--color-green-primary);
+}
+#skills #atlas-quests :is(.atlas-project,.atlas-path-node):hover {
+  border-color: var(--color-green-primary);
+  background: var(--color-panel-raised);
+}
+@media (max-width: 800px) {
+  #skills .atlas-layout:has(#atlas-quests:not([hidden])) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(12rem, 1fr) minmax(15rem, 1.2fr);
+    min-height: 27rem;
+  }
+  #skills #atlas-quests { border: none; border-top: 1px solid var(--color-border); }
+}
+@media (max-width: 800px), (max-height: 590px) {
+  #skills.skill-atlas { overflow-y: auto; }
+  #skills .atlas-layout { min-height: 13rem; }
+}

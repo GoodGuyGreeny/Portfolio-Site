@@ -7,6 +7,7 @@
   "use strict";
 
   const root = document.documentElement;
+  const animationsOn = () => root.dataset.motion !== "off";
   const toggle = document.querySelector("#theme-toggle");
   const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
   let savedTheme = null;
@@ -20,15 +21,12 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     const isLight = theme === "light";
-    toggle.setAttribute("aria-pressed", String(isLight));
-    toggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-    toggle.textContent = isLight ? "MODE: LIGHT" : "MODE: DARK";
+    toggle.checked = !isLight;
   }
 
   applyTheme(followsSystem ? (systemTheme.matches ? "light" : "dark") : savedTheme);
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    const theme = root.dataset.theme === "light" ? "dark" : "light";
+  toggle.addEventListener("change", () => {
+    const theme = toggle.checked ? "dark" : "light";
     followsSystem = false;
     applyTheme(theme);
     try {
@@ -41,12 +39,43 @@
     if (followsSystem) applyTheme(event.matches ? "light" : "dark");
   });
 
+  const settingsToggle = document.querySelector("#settings-toggle");
+  const settingsPanel = document.querySelector("#settings-panel");
+  const settingsControls = settingsToggle.closest(".utility-controls");
+  function closeSettings(restoreFocus = false) {
+    settingsPanel.hidden = true;
+    settingsToggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) settingsToggle.focus({ preventScroll: true });
+  }
+  settingsToggle.hidden = false;
+  settingsToggle.addEventListener("click", () => {
+    const opening = settingsPanel.hidden;
+    settingsPanel.hidden = !opening;
+    settingsToggle.setAttribute("aria-expanded", String(opening));
+  });
+  document.addEventListener("click", (event) => {
+    if (!settingsControls.contains(event.target)) closeSettings();
+  });
+  settingsControls.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !settingsPanel.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSettings(true);
+    }
+  });
+  settingsControls.addEventListener("focusout", (event) => {
+    // Clicking label text briefly moves focus to the body before the switch.
+    if (event.relatedTarget && !settingsControls.contains(event.relatedTarget)) closeSettings();
+  });
+
   // Panel selection is local UI state; only main navigation changes the fragment.
   const selectPanel = (id) => {
+    const previous = document.querySelector("main > section.is-target");
+    if (previous && previous.id !== id) previous.dispatchEvent(new Event("section-leave"));
     document.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target"));
     const panel = document.getElementById(id);
     if (panel) panel.classList.add("is-target");
-    const entryId = panel && panel.classList.contains("codex-entry") ? id : "love-coding";
+    const entryId = panel && panel.classList.contains("codex-entry") ? id : "love-gaming";
     document.querySelectorAll(".codex-navigation a").forEach(link => {
       if (link.getAttribute("href") === "#" + entryId) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -64,7 +93,7 @@
     if (!isTab && !isClose) return;
     event.preventDefault();
     selectPanel(link.getAttribute("href").slice(1));
-    if (link.closest(".codex-navigation") && window.gsap) {
+    if (link.closest(".codex-navigation") && animationsOn() && window.gsap) {
       const entry = document.querySelector(".codex-entry.is-target");
       window.gsap.killTweensOf(entry);
       window.gsap.fromTo(entry, { opacity: 0, y: 7 }, {
@@ -91,7 +120,7 @@
   let terminal = null;
   let homeEntrance;
   function updateIntro() {
-    if (window.gsap) {
+    if (animationsOn() && window.gsap) {
       if (homeEntrance) homeEntrance.kill();
       homeEntrance = window.gsap.fromTo(
         "#home .home-kicker, #home-heading, #home .home-description, #home .home-launch",
@@ -104,7 +133,7 @@
       terminal = null;
     }
     intro.textContent = "Press Play to Continue";
-    if (typeof window.Typed !== "function") return;
+    if (!animationsOn() || typeof window.Typed !== "function") return;
     intro.textContent = "";
     terminal = new window.Typed(intro, {
       strings: ["System ready.", "Press Play to Continue"],
@@ -117,7 +146,6 @@
       contentType: "null"
     });
   }
-  if (!root.classList.contains("booting")) updateIntro();
   document.addEventListener("portfolio-ready", updateIntro, { once: true });
 
   window.addEventListener("hashchange", () => {
@@ -173,13 +201,19 @@
     navigateTo(section);
   });
 
-  function navigateTo(section) {
+  // Sidequests and the Skill Tree use the same shutters and section history as the menu.
+  window.navigatePortfolioSection = navigateTo;
+  function navigateTo(section, onArrival) {
     // Ignore repeated activation until the current transition finishes.
     if (transition) return;
     destination = section;
-    if (!window.gsap) {
-      relocate(section);
+    const finish = () => {
       finishTransition();
+      onArrival?.();
+    };
+    if (!animationsOn() || !window.gsap) {
+      relocate(section);
+      finish();
       return;
     }
 
@@ -187,7 +221,7 @@
     window.gsap.set(topShutter, { y: 0, yPercent: -100 });
     window.gsap.set(bottomShutter, { y: 0, yPercent: 100 });
 
-    transition = window.gsap.timeline({ onComplete: finishTransition });
+    transition = window.gsap.timeline({ onComplete: finish });
 
 
     transition
@@ -204,6 +238,14 @@
       .to(topShutter, { yPercent: -100, duration: 0.7, ease: "power3.inOut" }, "reveal")
       .to(bottomShutter, { yPercent: 100, duration: 0.7, ease: "power3.inOut" }, "reveal");
   }
+
+  document.addEventListener("portfolio-motion-change", () => {
+    if (animationsOn()) return;
+    // Complete any pending navigation and leave every entrance at its final frame.
+    transition?.progress(1);
+    window.gsap?.getTweensOf("main *").forEach(tween => tween.progress(1));
+    updateIntro();
+  });
 
   // Browser history remains native; cancel any overlay if history changes mid-effect.
   window.addEventListener("popstate", () => {
@@ -241,7 +283,7 @@
     if (transition || root.classList.contains("booting")) return;
     const section = sections[index];
     if (!section) return;
-    wheelLockedUntil = performance.now() + 1800;
+    wheelLockedUntil = performance.now() + (animationsOn() ? 1800 : 250);
     navigateTo(section);
   }
 
@@ -273,10 +315,20 @@
   updateRail();
 
   window.addEventListener("wheel", (event) => {
-    // Preserve browser zoom and horizontal scrolling in the compact navigation.
-    if (event.target.closest("#skills")) return;
-    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (!event.deltaY) return;
+    // Local controls may consume a gesture; ordinary scrolling still changes sections.
+    if (event.defaultPrevented) return;
+    if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (!event.deltaY || event.target.closest?.("#settings-panel, dialog[open], #atlas-quests")) return;
+    // Let each screen finish scrolling before switching sections.
+    const panel = event.target.closest?.("main > section");
+    if (panel && !transition && !root.classList.contains("booting")) {
+      const remaining = panel.scrollHeight - panel.clientHeight - panel.scrollTop;
+      if (event.deltaY > 0 ? remaining > 1 : panel.scrollTop > 1) {
+        wheelLockedUntil = performance.now() + 200;
+        wheelAmount = 0;
+        return;
+      }
+    }
     event.preventDefault();
     const now = performance.now();
     if (root.classList.contains("booting") || transition ||
@@ -296,7 +348,7 @@
 
   let welcomeEntrance;
   function animateWelcome() {
-    if (!window.gsap) return;
+    if (!animationsOn() || !window.gsap) return;
     if (welcomeEntrance) welcomeEntrance.kill();
     welcomeEntrance = window.gsap.fromTo(
       "#welcome .welcome-intro, #welcome .menu-directory, #welcome .main-menu li, #welcome .menu-footer",
@@ -313,10 +365,10 @@
 
   let archiveEntrance;
   function animateArchive() {
-    if (!window.gsap) return;
+    if (!animationsOn() || !window.gsap) return;
     if (archiveEntrance) archiveEntrance.kill();
     archiveEntrance = window.gsap.fromTo(
-      "#portfolio .mission-heading, #portfolio .mission-card",
+      "#portfolio .quest-banner, #portfolio .quest-index, #portfolio .quest-pages",
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out", clearProps: "opacity,transform" }
     );
@@ -330,7 +382,7 @@
 
   let contactEntrance;
   function animateContact() {
-    if (!window.gsap) return;
+    if (!animationsOn() || !window.gsap) return;
     if (contactEntrance) contactEntrance.kill();
     contactEntrance = window.gsap.fromTo(
       "#contact .contact-intro, #contact .contact-terminal, #contact .contact-outro",
@@ -347,7 +399,7 @@
 
   let codexEntrance;
   function animateCodex() {
-    if (!window.gsap) return;
+    if (!animationsOn() || !window.gsap) return;
     if (codexEntrance) codexEntrance.kill();
     const codex = document.querySelector("#what-i-love");
     const entry = [...codex.querySelectorAll(".codex-entry")]

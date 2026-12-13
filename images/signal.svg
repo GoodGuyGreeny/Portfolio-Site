@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 128" preserveAspectRatio="none">
+  <defs>
+    <pattern id="band" width="4" height="128" patternUnits="userSpaceOnUse"><rect width="2" height="128" fill="#63e697"/></pattern>
+    <pattern id="scope" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0v16h16" stroke="#63e697" opacity=".42" fill="none"/></pattern>
+    <path id="wave" d="M0 64l14-3 6 3 14-5 6-12 4 8 6-26 6 12 5-7 9 19 13-6 7 9 6-3 9 9 18-5 9 4 7-24 6 10 9-32 7 14 6-23 5 28 8-10 8 19 8-5 6 19 8-6 14 5 10-10 8 10 10 4 7-6 8 3 7-14 6 4 13-22 5 15 9-8 4 13 6-3 6 14 14-3 12 8 22-3 6 4 6-4 9 2 7-3 7 6 42-2 30 3Z"/>
+  </defs>
+  <rect width="480" height="128" fill="url(#scope)"/>
+  <g stroke="#63e697" opacity=".75">
+    <path d="M0 64h480M0 12V0h12m456 0h12v12M0 116v12h12m456 0h12v-12" fill="none"/>
+    <path d="M80 0v128M240 0v128M400 0v128" stroke-dasharray="1 5"/>
+    <path d="M354 47h32m5 0h12m7 0h3m-102 23h47m15 0h3M36 19h12m4 0h4" stroke-width="2"/>
+  </g>
+  <g fill="url(#band)">
+    <use href="#wave"/>
+    <use href="#wave" transform="translate(0 128) scale(1 -1)" opacity=".7"/>
+  </g>
+</svg>

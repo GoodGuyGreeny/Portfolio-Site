@@ -171,7 +171,7 @@ window.portfolioSkillTree = [
     "branch": 1,
     "kind": "skill",
     "depth": 2,
-    "description": "An event bus / publish-subscribe system for broadcasting gameplay events immediately."
+    "description": "Used an event bus for immediate broadcasts and a queue for spawn requests that could wait."
   },
   {
     "id": "skill-19",
@@ -261,7 +261,7 @@ window.portfolioSkillTree = [
     "branch": 2,
     "kind": "skill",
     "depth": 3,
-    "description": "Experience implementing bass, Mid & Treble Separation."
+    "description": "Separated a song into lows, mids, and highs to control three lighting sections in Parry Hero."
   },
   {
     "id": "skill-29",
@@ -288,7 +288,7 @@ window.portfolioSkillTree = [
     "branch": 2,
     "kind": "skill",
     "depth": 3,
-    "description": "Experience implementing uRP 2D Lighting."
+    "description": "Set up 2D lights in Unity’s Universal Render Pipeline for Parry Hero."
   },
   {
     "id": "skill-32",
@@ -369,7 +369,7 @@ window.portfolioSkillTree = [
     "branch": 3,
     "kind": "skill",
     "depth": 2,
-    "description": "Experience implementing object Pooling."
+    "description": "Reused objects as Parry Hero spawned new sections of a level."
   },
   {
     "id": "skill-41",
@@ -396,7 +396,7 @@ window.portfolioSkillTree = [
     "branch": 3,
     "kind": "skill",
     "depth": 3,
-    "description": "Experience implementing audio-Driven Lane Spawning."
+    "description": "Used the frequency bands in a song to decide what to spawn in each lane."
   },
   {
     "id": "skill-44",
@@ -595,6 +595,258 @@ window.portfolioSkillTree = [
     "kind": "skill",
     "depth": 3,
     "description": "Experience with HTML/CSS and some Lua."
+  },
+  {
+    "id": "skill-66",
+    "title": "Level Design",
+    "parent": "skill-1",
+    "branch": 0,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Designed levels for a space shooter and a puzzle platformer."
+  },
+  {
+    "id": "skill-67",
+    "title": "Paper Prototyping",
+    "parent": "skill-66",
+    "branch": 0,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Sketched platforming routes and puzzles on paper before building them in Unity."
+  },
+  {
+    "id": "skill-68",
+    "title": "Unity 2D Physics",
+    "parent": "skill-16",
+    "branch": 1,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Worked with basic 2D physics in Unity while customizing a space shooter."
+  },
+  {
+    "id": "skill-69",
+    "title": "Input & Key Bindings",
+    "parent": "skill-16",
+    "branch": 1,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Set up keyboard controls in Unity."
+  },
+  {
+    "id": "skill-70",
+    "title": "Research & Academic Writing",
+    "parent": "skill-62",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Compared reporting across sources and used the findings to write an academic essay."
+  },
+  {
+    "id": "skill-71",
+    "title": "Media Literacy",
+    "parent": "skill-62",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Examined how feed personalization and tone can shape an understanding of the news."
+  },
+  {
+    "id": "skill-72",
+    "title": "2D Sprite Art & Animation",
+    "parent": "skill-37",
+    "branch": 2,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Drew and animated sprites for Late Night Shenanigans."
+  },
+  {
+    "id": "skill-73",
+    "title": "Debugging",
+    "parent": "skill-39",
+    "branch": 3,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Tracked down bugs in Late Night Shenanigans and tested how Parry Hero handled spawn requests."
+  },
+  {
+    "id": "skill-74",
+    "title": "Unity UI",
+    "parent": "skill-15",
+    "branch": 1,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Built interfaces in code for Prospector, player controls for Tactical Break, and a music player for Parry Hero."
+  },
+  {
+    "id": "skill-75",
+    "title": "UI Animation",
+    "parent": "skill-37",
+    "branch": 2,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Animated interface elements for a solitaire game in Unity."
+  },
+  {
+    "id": "skill-76",
+    "title": "JSON Configuration",
+    "parent": "skill-39",
+    "branch": 3,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Configured game objects from JSON files in Prospector."
+  },
+  {
+    "id": "skill-77",
+    "title": "Unity Gizmos",
+    "parent": "skill-39",
+    "branch": 3,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Drew the Tactical Break board using OnDrawGizmos."
+  },
+  {
+    "id": "skill-78",
+    "title": "Custom Physics",
+    "parent": "skill-23",
+    "branch": 1,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Wrote collision and bounce logic for Tactical Break without Unity’s built-in physics."
+  },
+  {
+    "id": "skill-79",
+    "title": "Audio Editing & Mixing",
+    "parent": "skill-26",
+    "branch": 2,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Edited dialogue on separate tracks in Adobe Audition and balanced the levels across voices."
+  },
+  {
+    "id": "skill-80",
+    "title": "Voice Acting",
+    "parent": "skill-26",
+    "branch": 2,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Performed a short script with a friend and recorded the dialogue for an audio play."
+  },
+  {
+    "id": "skill-81",
+    "title": "Video Production",
+    "parent": "skill-56",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Worked on short films, music videos, and video essays, from the first script to the final cut."
+  },
+  {
+    "id": "skill-82",
+    "title": "Cinematography",
+    "parent": "skill-81",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Framed and filmed shots for a short film."
+  },
+  {
+    "id": "skill-83",
+    "title": "Video Editing",
+    "parent": "skill-81",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Edited footage in Premiere Pro and adapted the same techniques to browser-based editors."
+  },
+  {
+    "id": "skill-84",
+    "title": "Editing to Music",
+    "parent": "skill-81",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Timed cuts and varied shot lengths to match the rhythm of a music track."
+  },
+  {
+    "id": "skill-85",
+    "title": "Graphic Design",
+    "parent": "skill-56",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Used type and imagery to tell a story in a single poster."
+  },
+  {
+    "id": "skill-86",
+    "title": "Photoshop",
+    "parent": "skill-85",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Combined imagery and text in Photoshop to create the Simple Wonders movie poster."
+  },
+  {
+    "id": "skill-87",
+    "title": "Typography & Composition",
+    "parent": "skill-85",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Used type size, spacing, and placement to establish the reading order of a poster."
+  },
+  {
+    "id": "skill-88",
+    "title": "Feelings First Design",
+    "parent": "skill-1",
+    "branch": 0,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Started with the feeling I wanted players to have and built the mechanics and feedback around it."
+  },
+  {
+    "id": "skill-89",
+    "title": "Rapid Prototyping",
+    "parent": "skill-88",
+    "branch": 0,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Tested ideas for Parry Hero before committing to a full build."
+  },
+  {
+    "id": "skill-90",
+    "title": "Player Behavior & Game Economies",
+    "parent": "skill-62",
+    "branch": 5,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Analyzed how players form expectations in Destiny 2 and how those expectations carry over into everyday life."
+  },
+  {
+    "id": "skill-91",
+    "title": "Light Blending & Scripting",
+    "parent": "skill-30",
+    "branch": 2,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Blended overlapping 2D lights and controlled them from C# scripts in Parry Hero."
+  },
+  {
+    "id": "skill-92",
+    "title": "Distance Culling",
+    "parent": "skill-39",
+    "branch": 3,
+    "kind": "skill",
+    "depth": 2,
+    "description": "Used distance to determine which objects to keep active in generated levels."
+  },
+  {
+    "id": "skill-93",
+    "title": "Event Queues",
+    "parent": "skill-18",
+    "branch": 1,
+    "kind": "skill",
+    "depth": 3,
+    "description": "Queued spawn requests in Parry Hero so the game could process them in order."
   },
   {
     "id": "project-0",

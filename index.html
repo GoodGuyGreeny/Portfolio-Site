@@ -11,21 +11,44 @@
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="script.js"></script>
   <script defer src="profile.js"></script>
+  <script defer src="codex-carousel.js"></script>
   <link rel="stylesheet" href="skill-tree.css">
   <script defer src="skill-tree-data.js"></script>
   <script defer src="skill-tree.js"></script>
+  <link rel="stylesheet" href="mission-archive.css">
+  <link rel="stylesheet" href="interface.css">
+  <script defer src="mission-projects.js"></script>
+  <script defer src="mission-archive.js"></script>
 </head>
 <body>
   <header class="utility-controls" aria-label="Display settings">
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" hidden>MODE: DARK</button>
+    <button id="settings-toggle" class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="m9.5 3-.6 2.3-1.5.9-2.3-.6-2.5 4.3 1.7 1.7v1.8l-1.7 1.7 2.5 4.3 2.3-.6 1.5.9.6 2.3h5l.6-2.3 1.5-.9 2.3.6 2.5-4.3-1.7-1.7v-1.8l1.7-1.7-2.5-4.3-2.3.6-1.5-.9L14.5 3z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+    </button>
+    <section id="settings-panel" class="settings-panel" aria-labelledby="settings-heading" hidden>
+      <h2 id="settings-heading">Settings</h2>
+      <label class="settings-row" for="theme-toggle">
+        <span>Dark mode</span>
+        <input id="theme-toggle" type="checkbox" role="switch">
+      </label>
+      <h3 class="settings-group">Accessibility</h3>
+      <label class="settings-row" for="skip-intro-toggle">
+        <span>Skip intro</span>
+        <input id="skip-intro-toggle" type="checkbox" role="switch">
+      </label>
+      <label class="settings-row" for="animations-toggle">
+        <span>Turn off animations</span>
+        <input id="animations-toggle" type="checkbox" role="switch">
+      </label>
+    </section>
   </header>
 
   <main>
     <!-- AI assistance: generated and refined the title screen, HUD, and Play entry point.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="home" aria-labelledby="home-heading">
-      <div class="home-grid" aria-hidden="true"></div>
-      <div class="home-hud home-hud--top" aria-hidden="true"><span>PM / PERSONAL INTERFACE</span><span><i></i> SYSTEM ONLINE</span></div>
+      <div class="home-signal" aria-hidden="true"></div>
+      <div class="home-hud home-hud--top" aria-hidden="true"><span>PM / PERSONAL TERMINAL</span><span><i></i> SYSTEM ONLINE</span></div>
       <div class="home-title-card">
         <p class="home-kicker">CODE. CREATE. PLAY.</p>
         <h2 id="home-heading"><span class="home-firstname">PALASH</span><span class="home-lastname">MATHUR</span><span class="home-edition">THE PORTFOLIO</span></h2>
@@ -41,34 +64,34 @@
     <!-- AI assistance: generated and refined the navigation terminal and destination menu.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="welcome" aria-labelledby="welcome-heading">
-      <div class="welcome-topline"><span>PM / NAVIGATION TERMINAL</span><span>SELECT A DESTINATION</span></div>
       <div class="welcome-layout">
         <div class="welcome-intro">
-          <p class="welcome-eyebrow">SESSION ACTIVE <span aria-hidden="true">// 01</span></p>
-          <h2 id="welcome-heading">WELCOME<br><span>TO MY WORLD.</span></h2>
+          <h2 id="welcome-heading">Welcome<br> <span>to my world.</span></h2>
+          <p class="welcome-eyebrow screen-label">SESSION ACTIVE <span aria-hidden="true">// 01</span></p>
           <p class="welcome-copy">The hands behind code<br>Small sparks of inspiration<br>Take shape as I play.</p>
           <div class="welcome-emblem" aria-hidden="true"><span>PM</span><small>PLAYER CONNECTED</small></div>
-          <p class="welcome-return"><a href="#home"><span aria-hidden="true">&#8592;</span> Back to Title Screen</a></p>
         </div>
         <nav class="main-menu" aria-label="Main menu">
-          <p class="menu-directory"><span>DIRECTORY</span><span>05 ENTRIES</span></p>
+          <p class="menu-directory screen-label"><span>Main menu</span><span>05 ENTRIES</span></p>
           <ul>
-            <li><a class="menu-option" href="#about"><span class="menu-number" aria-hidden="true">01</span><span class="menu-text"><strong>Character Profile</strong><span>Meet the player behind the projects.</span></span><span class="menu-chevron" aria-hidden="true">&#8599;</span></a></li>
-            <li><a class="menu-option" href="#what-i-love"><span class="menu-number" aria-hidden="true">02</span><span class="menu-text"><strong>The Codex</strong><span>Games, code, music &amp; everything in between.</span></span><span class="menu-chevron" aria-hidden="true">&#8599;</span></a></li>
-            <li><a class="menu-option" href="#skills"><span class="menu-number" aria-hidden="true">03</span><span class="menu-text"><strong>Skill Tree</strong><span>Discover skills &amp; connected projects.</span></span><span class="menu-chevron" aria-hidden="true">&#8599;</span></a></li>
-            <li><a class="menu-option" href="#portfolio"><span class="menu-number" aria-hidden="true">04</span><span class="menu-text"><strong>Mission Archive</strong><span>Game systems, experiments &amp; projects.</span></span><span class="menu-chevron" aria-hidden="true">&#8599;</span></a></li>
-            <li><a class="menu-option" href="#contact"><span class="menu-number" aria-hidden="true">05</span><span class="menu-text"><strong>Open a Channel</strong><span>Connect, collaborate, or just say hi.</span></span><span class="menu-chevron" aria-hidden="true">&#8599;</span></a></li>
+            <li><a class="menu-option" href="#about"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20v-1.5C4.5 12 19.5 12 19.5 18.5V20Z"/></svg></span><span class="menu-number" aria-hidden="true">01</span><span class="menu-text"><strong>Character Profile</strong><span>Meet the player behind the projects.</span></span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+            <li><a class="menu-option" href="#what-i-love"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-book"></use></svg></span><span class="menu-number" aria-hidden="true">02</span><span class="menu-text"><strong>The Codex</strong><span>Games, anime, music &amp; everything in between.</span></span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+            <li><a class="menu-option" href="#skills"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-branch"></use></svg></span><span class="menu-number" aria-hidden="true">03</span><span class="menu-text"><strong>Skill Tree</strong><span>Discover skills &amp; connected projects.</span></span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+            <li><a class="menu-option" href="#portfolio"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-compass"></use></svg></span><span class="menu-number" aria-hidden="true">04</span><span class="menu-text"><strong>Mission Archive</strong><span>Explore my degree through quests and projects.</span></span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+            <li><a class="menu-option" href="#contact"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm0 1 10 8 10-8"/></svg></span><span class="menu-number" aria-hidden="true">05</span><span class="menu-text"><strong>Open a Channel</strong><span>Connect, collaborate, or just say hi.</span></span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
           </ul>
-          <p class="menu-footer">YOUR NEXT STOP IS UP TO YOU.</p>
         </nav>
       </div>
+      <div class="welcome-return screen-footer"><a class="screen-back" href="#home"><span aria-hidden="true">&#8592;</span> Back to Title Screen</a><span class="menu-footer">YOUR NEXT STOP IS UP TO YOU.</span></div>
     </section>
 
     <!-- AI assistance: generated and refined the character dossier and interactive portrait selector.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="about" class="character-profile" aria-labelledby="about-heading">
-      <div class="dossier-topline"><span>PERSONNEL DATABASE / 01</span><span class="dossier-status">PROFILE ONLINE</span></div>
-      <h2 id="about-heading">Character Profile</h2>
+      <div class="screen-heading">
+        <h2 id="about-heading">Character Profile</h2>
+        <div class="dossier-topline screen-label"><span>Personnel database / 01</span><span class="dossier-status">PROFILE ONLINE</span></div>
+      </div>
       <div class="dossier-grid">
         <div class="dossier-visual">
           <div class="portrait-stage">
@@ -86,8 +109,8 @@
           </div>
         </div>
         <div class="dossier-info">
-          <p class="dossier-eyebrow">PLAYER 01 <span>// GAME DEVELOPER</span></p>
-          <h3 class="dossier-name">PALASH<br><span>MATHUR</span></h3>
+          <p class="dossier-eyebrow screen-label">PLAYER 01 <span>// GAME DEVELOPER</span></p>
+          <h3 class="dossier-name">Palash <span>Mathur</span></h3>
           <dl class="dossier-facts">
             <div><dt>Program</dt><dd>Games and Interactive Media</dd></div>
             <div><dt>University</dt><dd>Michigan State University</dd></div>
@@ -98,120 +121,542 @@
           <p class="dossier-signoff">END OF RECORD <span aria-hidden="true">////////////////</span></p>
         </div>
       </div>
-      <p class="dossier-return"><a href="#welcome">Back to Main Menu</a></p>
+      <div class="dossier-return screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a></div>
     </section>
 
     <!-- AI assistance: generated and refined the Codex archive layout and topic tabs.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="what-i-love" aria-labelledby="what-i-love-heading">
-      <h2 id="what-i-love-heading"><span class="archive-eyebrow">PERSONAL ARCHIVE / WHAT I LOVE</span>The Codex</h2>
+      <div class="screen-heading">
+        <h2 id="what-i-love-heading">The Codex</h2>
+        <p class="archive-eyebrow screen-label">Personal archive / What I love</p>
+      </div>
       <nav class="codex-navigation" aria-label="What I love topics">
+        <p class="codex-index screen-label"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-book"></use></svg> Index / 04 records</p>
         <ul>
-          <li><a href="#love-coding"><span class="archive-index" aria-hidden="true">01</span><span>Coding</span><span class="archive-pointer" aria-hidden="true">&#10022;</span></a></li>
-          <li><a href="#love-gaming"><span class="archive-index" aria-hidden="true">02</span><span>Gaming</span><span class="archive-pointer" aria-hidden="true">&#10022;</span></a></li>
-          <li><a href="#love-anime"><span class="archive-index" aria-hidden="true">03</span><span>Anime</span><span class="archive-pointer" aria-hidden="true">&#10022;</span></a></li>
-          <li><a href="#love-manga"><span class="archive-index" aria-hidden="true">04</span><span>Manga / Manhwa</span><span class="archive-pointer" aria-hidden="true">&#10022;</span></a></li>
-          <li><a href="#love-music"><span class="archive-index" aria-hidden="true">05</span><span>Music</span><span class="archive-pointer" aria-hidden="true">&#10022;</span></a></li>
+          <li><a href="#love-gaming"><span class="archive-index" aria-hidden="true">01</span><span>Gaming</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+          <li><a href="#love-anime"><span class="archive-index" aria-hidden="true">02</span><span>Anime</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+          <li><a href="#love-manga"><span class="archive-index" aria-hidden="true">03</span><span>Manga / Manhwa</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
+          <li><a href="#love-music"><span class="archive-index" aria-hidden="true">04</span><span>Music</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-right"></use></svg></a></li>
         </ul>
       </nav>
-      <section id="love-coding" class="codex-entry" aria-labelledby="love-coding-heading">
-        <div class="archive-entry-meta"><span>ENTRY 01 / 05</span><span>PERSONAL RECORD</span></div><div class="archive-sigil" aria-hidden="true">&lt;/&gt;</div><h3 id="love-coding-heading">Coding</h3>
-        <p>I love solving problems and I love computers, coding and me are basically soulmates &lt;3</p>
-        <p><a href="#what-i-love">Back to Codex</a></p>
-      </section>
       <section id="love-gaming" class="codex-entry" aria-labelledby="love-gaming-heading">
-        <div class="archive-entry-meta"><span>ENTRY 02 / 05</span><span>PERSONAL RECORD</span></div><div class="archive-sigil" aria-hidden="true">&#10022;</div><h3 id="love-gaming-heading">Gaming</h3>
-        <p>If there exists a universe where games don't exist, I don't exist. #GamesAreArt</p>
+        <div class="archive-entry-meta screen-label"><span>ENTRY 01 / 04</span><span>PERSONAL RECORD</span></div><h3 id="love-gaming-heading">Gaming</h3>
+        <div class="codex-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Gaming images">
+
+          <div class="codex-carousel-window" id="gaming-image-strip">
+            <div class="codex-carousel-track">
+              <div class="codex-carousel-group">
+                <img class="codex-carousel-image" src="images/codex/gaming/4643fb058642335c523910f3a7910575f56372f612f7c0c9a497aaae978d3e51.avif" alt="Hollow Knight" width="1240" height="698" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/capsule_616x353%20(1).jpg" alt="Celeste" width="616" height="353" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/capsule_616x353%20(2).jpg" alt="Warframe" width="616" height="353" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/capsule_616x353%20(3).jpg" alt="Until Then" width="616" height="353" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/capsule_616x353%20(4).jpg" alt="Titanfall 2" width="616" height="353" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/capsule_616x353.jpg" alt="Deadlock" width="616" height="353" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/header%20(1).jpg" alt="Sekiro: Shadows Die Twice" width="460" height="215" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/header%20(2).jpg" alt="Watch Dogs" width="460" height="215" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/header.jpg" alt="Destiny 2" width="460" height="215" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/images%20(1).jpg" alt="Minecraft" width="596" height="335" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/gaming/images.jpg" alt="Elden Ring" width="596" height="335" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="codex-description">If there exists a universe where games don't exist, I don't exist. #GamesAreArt</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-anime" class="codex-entry" aria-labelledby="love-anime-heading">
-        <div class="archive-entry-meta"><span>ENTRY 03 / 05</span><span>PERSONAL RECORD</span></div><div class="archive-sigil" aria-hidden="true">&#9734;</div><h3 id="love-anime-heading">Anime</h3>
-        <p>Still waiting for my 12 episode anime arc...</p>
+        <div class="archive-entry-meta screen-label"><span>ENTRY 02 / 04</span><span>PERSONAL RECORD</span></div><h3 id="love-anime-heading">Anime</h3>
+        <div class="codex-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Anime images">
+
+          <div class="codex-carousel-window" id="anime-image-strip">
+            <div class="codex-carousel-track">
+              <div class="codex-carousel-group">
+                <img class="codex-carousel-image" src="images/codex/anime/81vuj1JYidL._UF1000%2C1000_QL80_.jpg" alt="Rascal Does Not Dream of Bunny Girl Senpai" width="697" height="1000" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/911Fh0llIBL._UF1000%2C1000_QL80_.jpg" alt="Boarding School Juliet" width="666" height="1000" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(1).jpg" alt="Naruto" width="456" height="672" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(2).jpg" alt="Great Teacher Onizuka" width="255" height="391" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(3).jpg" alt="Fairy Tail" width="463" height="662" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(4).jpg" alt="Re:Zero − Starting Life in Another World" width="452" height="678" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(5).jpg" alt="ReLIFE" width="452" height="678" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(6).jpg" alt="Sword Art Online" width="426" height="597" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(7).jpg" alt="Chivalry of a Failed Knight" width="374" height="534" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(8).jpg" alt="Frieren: Beyond Journey’s End" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images%20(9).jpg" alt="My Hero Academia" width="356" height="561" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/images.jpg" alt="Nisekoi: False Love" width="452" height="678" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/MV5BMWUwNDFiNjQtYjQ0MC00MTcxLWE0MGQtNTdkYTlhZGU2NDFmXkEyXkFqcGc%40._V1_.jpg" alt="Violet Evergarden" width="1360" height="2000" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/MV5BMzNiODA5NjYtYWExZS00OTc4LTg3N2ItYWYwYTUyYmM5MWViXkEyXkFqcGc%40._V1_.jpg" alt="Fullmetal Alchemist: Brotherhood" width="1143" height="1600" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/MV5BNzIyYTRhZWMtZWZiNy00MTIxLTk2ZjgtYzViMjk1MzdkMjI4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg" alt="Golden Boy" width="1000" height="1500" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/anime/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc%40._V1_.jpg" alt="Attack on Titan" width="850" height="1200" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="codex-description">Still waiting for my 12 episode anime arc...</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-manga" class="codex-entry" aria-labelledby="love-manga-heading">
-        <div class="archive-entry-meta"><span>ENTRY 04 / 05</span><span>PERSONAL RECORD</span></div><div class="archive-sigil" aria-hidden="true">&#10070;</div><h3 id="love-manga-heading">Manga / Manhwa</h3>
-        <p>I love reading and I think Manga/Manhwas are such an underrated form of visual literature.</p>
+        <div class="archive-entry-meta screen-label"><span>ENTRY 03 / 04</span><span>PERSONAL RECORD</span></div><h3 id="love-manga-heading">Manga / Manhwa</h3>
+        <div class="codex-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Manga / Manhwa images">
+
+          <div class="codex-carousel-window" id="manga-image-strip">
+            <div class="codex-carousel-track">
+              <div class="codex-carousel-group">
+                <img class="codex-carousel-image" src="images/codex/manga/81W3vUPkBFL._AC_UF1000%2C1000_QL80_.jpg" alt="Who Made Me a Princess" width="737" height="1000" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/9781975319434_p0.jpg" alt="Solo Leveling" width="519" height="746" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/d58cln59flkb1.jpg" alt="The Infinite Mage" width="400" height="600" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/geafsoye4tbc1.jpg" alt="Reincarnation of the Suicidal Battle God" width="800" height="1130" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(1).jpg" alt="Fire Force" width="453" height="677" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(2).jpg" alt="Assassination Classroom" width="466" height="656" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(3).jpg" alt="Horimiya" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(4).jpg" alt="Romantic Killer" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(5).jpg" alt="Kowloon Generic Romance" width="373" height="536" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(6).jpg" alt="Blue Box" width="223" height="350" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(7).jpg" alt="Kimi ni Todoke: From Me to You" width="365" height="547" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(8).jpg" alt="My Happy Marriage" width="316" height="450" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(9).jpg" alt="Ao Haru Ride" width="373" height="560" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(10).jpg" alt="Bleach" width="452" height="678" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(11).jpg" alt="Fruits Basket" width="373" height="536" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(12).jpg" alt="Villains Are Destined to Die" width="464" height="660" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(13).jpg" alt="The Novel’s Extra" width="460" height="667" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images%20(14).jpg" alt="A black-haired man carrying a red-haired woman in a blue magical glow" width="387" height="516" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/images.jpg" alt="Sakamoto Days" width="463" height="663" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/the-villainess-is-a-marionette.webp" alt="The Villainess Is a Marionette" width="1422" height="1920" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/KrcuF_sMgMMKWOQPwnkMP7vUUCZfRbt3oAG-xZ1wafs.webp" alt="Survival Story of a Sword King in a Fantasy World" width="400" height="540" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/manga/txu7rra9rlad1.jpg" alt="Secret Lady" width="736" height="1087" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="codex-description">I love reading and I think Manga/Manhwas are such an underrated form of visual literature.</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
       <section id="love-music" class="codex-entry" aria-labelledby="love-music-heading">
-        <div class="archive-entry-meta"><span>ENTRY 05 / 05</span><span>PERSONAL RECORD</span></div><div class="archive-sigil" aria-hidden="true">&#9835;</div><h3 id="love-music-heading">Music</h3>
-        <p>Music is my favorite type of stimming! If you see me without headphones that means the songs are too fire and I can't concentrate Lol</p>
+        <div class="archive-entry-meta screen-label"><span>ENTRY 04 / 04</span><span>PERSONAL RECORD</span></div><h3 id="love-music-heading">Music</h3>
+        <div class="codex-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Music images">
+
+          <div class="codex-carousel-window" id="music-image-strip">
+            <div class="codex-carousel-track">
+              <div class="codex-carousel-group">
+                <img class="codex-carousel-image" src="images/codex/music/0_tIPQhg44lY_02A9u.jpg" alt="Eminem — The Marshall Mathers LP" width="1080" height="1071" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/1_nijoe3-CnkciDDR71xPAUA.jpg" alt="50 Cent — Get Rich or Die Tryin’" width="500" height="500" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/2014outkast_stankonia_101213.jpg" alt="OutKast — Stankonia" width="600" height="553" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/152796-igor-2.jpg" alt="Tyler, the Creator — IGOR" width="690" height="690" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273dc19611b9218c95a1cdebc9a.jpg" alt="Illustration of a guitarist sitting on a skateboard against a blue background" width="640" height="640" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b27377b9aeb46d46a39699ac4b77.jpg" alt="Laufey — Everything I Know About Love" width="640" height="640" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/ab67616d0000b273352f44aed6f226c6ea28b961.jpg" alt="Barfi! soundtrack" width="640" height="640" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Abbey%2BRoad%2BAlbum%2BCover.webp" alt="The Beatles — Abbey Road" width="1029" height="1012" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/AOTATame-Impala.webp" alt="Tame Impala — Currents" width="900" height="900" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Artist-Designed20Covers%25202.webp" alt="Kanye West — Graduation" width="960" height="870" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Childish_Gambino_-_Awaken%2C_My_Love!.png" alt="Childish Gambino — “Awaken, My Love!”" width="316" height="316" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(1).jpg" alt="Boy Pablo — Wachito Rico" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(2).jpg" alt="Ra.One soundtrack" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(3).jpg" alt="Album cover with a man in a pink kitchen looking over his shoulder" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(4).jpg" alt="Do That Again — red cover with a small photograph" width="225" height="225" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(5).jpg" alt="Album cover with a man leaning over a kitchen stove" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(6).jpg" alt="BØRNS cover with a multicolored wordmark" width="447" height="447" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(7).jpg" alt="Hozier — Hozier" width="300" height="300" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(8).jpg" alt="Hozier — Unreal Unearth" width="300" height="300" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(9).jpg" alt="Hozier — Wasteland, Baby!" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images%20(15).jpg" alt="Tyler, the Creator — Flower Boy" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/images.jpg" alt="Frank Ocean — Blonde" width="554" height="554" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Laufey_-_A_Matter_of_Time.png" alt="Laufey — A Matter of Time" width="300" height="300" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/michaeljackson_thriller.jpg" alt="Michael Jackson — Thriller" width="600" height="600" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Post_Malone_-_Austin.png" alt="Post Malone — Austin" width="300" height="300" loading="lazy" decoding="async">
+                <img class="codex-carousel-image" src="images/codex/music/Rockstar_(soundtrack).jpg" alt="Rockstar soundtrack" width="275" height="275" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="codex-description">Music is my favorite type of stimming! If you see me without headphones that means the songs are too fire and I can't concentrate Lol</p>
         <p><a href="#what-i-love">Back to Codex</a></p>
       </section>
-      <p><a href="#welcome">Back to Main Menu</a></p>
+      <p class="screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a></p>
     </section>
 
     <!-- AI assistance: generated and refined the progressive skill tree markup and discovery controls.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="skills" class="skill-atlas" aria-labelledby="skills-heading">
-      <header class="atlas-heading"><div><p class="atlas-eyebrow">PM / PASSIVE SKILL ATLAS</p><h2 id="skills-heading">Skill tree</h2></div><p>Every path is a skill already practiced.<br>Activate a node to discover what connects.</p></header>
+      <header class="atlas-heading"><div><h2 id="skills-heading">Skill Tree</h2><span class="atlas-eyebrow screen-label" aria-hidden="true"></span></div><p>Every path is a skill already practiced.<br>Activate a node to discover what connects.</p></header>
       <div class="atlas-toolbar" role="group" aria-label="Skill tree controls">
         <span id="atlas-count" role="status" aria-live="polite">Begin with the core</span>
-        <button type="button" id="atlas-out" aria-label="Zoom out">−</button><button type="button" id="atlas-in" aria-label="Zoom in">+</button><button type="button" id="atlas-fit">Fit discovered</button><button type="button" id="atlas-reset">Start over</button>
+        <button type="button" id="atlas-out" aria-label="Zoom out">−</button><button type="button" id="atlas-in" aria-label="Zoom in">+</button><button type="button" id="atlas-fit">Fit discovered</button><button type="button" id="atlas-unlock">Unlock all</button><button type="button" id="atlas-reset">Start over</button>
       </div>
       <div class="atlas-layout">
-        <div class="atlas-viewport" tabindex="0" role="region" aria-label="Interactive skill tree. Drag to pan, or use arrow keys. Tab to nodes and press Enter to discover." aria-describedby="atlas-help"><div class="atlas-space"><div class="atlas-world"><svg class="atlas-edges" width="2600" height="2400" aria-hidden="true"></svg><div class="atlas-nodes"></div></div></div></div>
+        <details class="atlas-legend">
+          <summary>Branch signals</summary>
+          <div class="atlas-legend-body">
+            <p>Highlight a category. Select it again to clear.</p>
+            <div class="atlas-legend-options" role="group" aria-label="Highlight a skill category"></div>
+            <button type="button" class="atlas-legend-clear">Show all categories</button>
+          </div>
+        </details>
+        <div class="atlas-viewport" tabindex="0" role="region" aria-label="Interactive skill tree. Drag or Shift plus scroll to pan, or use arrow keys. Scroll to change sections. Tab to nodes and press Enter to discover." aria-describedby="atlas-help"><div class="atlas-space"><div class="atlas-world"><svg class="atlas-edges" width="2600" height="2400" aria-hidden="true"></svg><div class="atlas-nodes"></div></div></div></div>
+        <aside id="atlas-quests" aria-label="Sidequests on this skill path" hidden>
+          <div class="atlas-quest-bar">
+            <button type="button" id="return-project">← Back to Sidequest</button>
+            <button type="button" id="close-skill-path" aria-label="Close skill path">×</button>
+          </div>
+          <div id="atlas-path" role="group" aria-label="Skill path"></div>
+          <h3 id="atlas-project-label" aria-live="polite"></h3>
+          <div id="atlas-project-list"></div>
+        </aside>
       </div>
-      <footer class="atlas-footer"><p id="atlas-help">Click to discover · Drag to pan · + / − to zoom · Tab + Enter to explore</p><a href="#welcome">Back to Main Menu ↗</a></footer>
+      <footer class="atlas-footer screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><p id="atlas-help">Click to discover · Drag or Shift + scroll to pan · Scroll to change sections · + / − to zoom · Tab + Enter to explore</p></footer>
       <noscript><p>Enable JavaScript to explore the interactive tree. Skills include Gameplay &amp; Combat, Systems Architecture, Audio &amp; Game Feel, Tools &amp; Optimization, AI &amp; Decision-Making, and Collaboration &amp; Supporting Skills.</p></noscript>
     </section>
 
-    <!-- AI assistance: generated and refined the Mission Archive project records and actions.
-         Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
+    <!-- AI assistance: Mission Archive quest menu. OpenAI, ChatGPT/Codex, 2026-12-12.
+         Edit the Sidequests in mission-projects.js. Static links keep the log usable without scripts.
+         Stock photo by Luis Villasmil, https://unsplash.com/photos/ITFwHdPEED0 -->
     <section id="portfolio" aria-labelledby="portfolio-heading">
-      <div class="mission-topline"><span>PROJECT DATABASE</span><span>02 RECORDS AVAILABLE</span></div>
-      <div class="mission-heading"><h2 id="portfolio-heading">Mission Archive</h2></div>
-      <div class="mission-grid">
-        <article class="mission-card">
-          <div class="mission-record"><span>MISSION / 001</span><span>UNITY SYSTEM</span></div>
-          <div class="mission-body">
-            <h3>Audio Reactive Lighting</h3>
-            <p class="mission-summary">Making a game world respond to the music.</p>
-            <p>A Unity script reads waveform and spectrum data with GetSpectrumData() and FFTWindow analysis to drive custom lighting effects.</p>
-            <p>An in-game mechanic gates the system, so the lighting responds to both audio and gameplay.</p>
-            <ul class="mission-tags" aria-label="Project topics"><li>UNITY</li><li>AUDIO ANALYSIS</li><li>LIGHTING</li></ul>
-            <a class="mission-action" href="https://mediaspace.msu.edu/media/t/1_z6bxtzyx?st=3780" target="_blank" rel="noopener noreferrer"><span>Watch the demo</span><span aria-hidden="true">&#8599;</span></a>
+      <svg width="0" height="0" aria-hidden="true" class="quest-symbols">
+        <symbol id="quest-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-11" stroke-width="2.5"/></symbol>
+        <symbol id="quest-compass" viewBox="0 0 24 24"><path d="m12 1 2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6Z" fill="currentColor" stroke="none"/><path d="M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+        <symbol id="quest-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+        <symbol id="quest-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 9l4 1m6 0 4-1m-4 5 4-1M5 13l4 1"/></symbol>
+        <symbol id="quest-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8v1a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12v4"/></symbol>
+        <symbol id="quest-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="quest-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+      </svg>
+      <div class="quest-banner">
+        <div class="quest-backdrop">
+          <div class="quest-collage" data-year="3">
+            <img src="images/missions/year-2/Banner/sky.webp" alt="" loading="lazy" decoding="async" style="grid-area: sky; rotate: -14deg">
+            <img src="images/missions/year-1/Banner/snowmen.webp" alt="" loading="lazy" decoding="async" style="grid-area: snowmen; rotate: 12deg">
+            <img src="images/missions/year-1/Banner/lantern.webp" alt="" loading="lazy" decoding="async" style="grid-area: lantern; rotate: -11deg">
+            <img src="images/missions/year-2/Banner/dusk.webp" alt="" loading="lazy" decoding="async" style="grid-area: dusk; rotate: 15deg">
+            <img src="images/missions/year-1/Banner/game.webp" alt="" loading="lazy" decoding="async" style="grid-area: game; rotate: -7deg">
+            <img src="images/missions/year-2/Banner/lights.webp" alt="" loading="lazy" decoding="async" style="grid-area: lights; rotate: 10deg">
+            <img src="images/missions/year-2/Banner/board.webp" alt="" loading="lazy" decoding="async" style="grid-area: board; rotate: -12deg">
+            <img src="images/missions/year-2/Banner/capitol.webp" alt="" loading="lazy" decoding="async" style="grid-area: capitol; rotate: -6deg">
+            <img src="images/missions/year-1/Banner/tower.webp" alt="" loading="lazy" decoding="async" style="grid-area: tower; rotate: 14deg">
+            <img src="images/missions/year-2/Banner/stadium.webp" alt="" loading="lazy" decoding="async" style="grid-area: stadium; rotate: 8deg">
+            <img src="images/missions/year-1/Banner/arcade.webp" alt="" loading="lazy" decoding="async" style="grid-area: arcade; rotate: -15deg">
+            <img src="images/missions/year-1/Banner/red.webp" alt="" loading="lazy" decoding="async" style="grid-area: red; rotate: 9deg">
+            <img src="images/missions/year-2/Banner/trio.webp" alt="" loading="lazy" decoding="async" style="grid-area: trio; rotate: -9deg">
+            <img src="images/missions/year-1/Banner/group.webp" alt="" loading="lazy" decoding="async" style="grid-area: group; rotate: -13deg">
+            <img src="images/missions/year-2/Banner/team.webp" alt="" loading="lazy" decoding="async" style="grid-area: team; rotate: 6deg">
+            <img src="images/missions/year-1/Banner/walk.webp" alt="" loading="lazy" decoding="async" style="grid-area: walk; rotate: -11deg">
+            <img src="images/missions/year-1/Banner/friends.webp" alt="" loading="lazy" decoding="async" style="grid-area: friends; rotate: 10deg">
+            <img src="images/missions/year-2/Banner/sun.webp" alt="" loading="lazy" decoding="async" style="grid-area: sun; rotate: -6deg">
+            <img src="images/missions/year-1/Banner/bloom.webp" alt="" loading="lazy" decoding="async" style="grid-area: bloom; rotate: 8deg">
+            <img src="images/missions/year-2/Banner/tunnel.webp" alt="" loading="lazy" decoding="async" style="grid-area: tunnel; rotate: -8deg">
+            <span class="quest-coming-soon"><span class="sr-only">Year 3 photos </span>Coming Soon</span>
           </div>
-        </article>
-        <article class="mission-card">
-          <div class="mission-record"><span>MISSION / 002</span><span>PARRY HERO</span></div>
-          <div class="mission-body">
-            <h3>Music-Driven Level Planning</h3>
-            <p class="mission-summary">An experiment in planning levels around music.</p>
-            <p>Parry Hero analyzes songs before gameplay, using bass, mid, and high-frequency activity to shape routes, obstacles, and platforming sections.</p>
-            <p>The goal: connect each level to the music without making it a strict rhythm game.</p>
-            <ul class="mission-tags" aria-label="Project topics"><li>AUDIO ANALYSIS</li><li>LEVEL GENERATION</li><li>GAMEPLAY</li></ul>
-            <a class="mission-action" href="https://palash-mathur.itch.io/mi-445" target="_blank" rel="noopener noreferrer"><span>View Parry Hero on itch.io</span><span aria-hidden="true">&#8599;</span></a>
+          <div class="quest-collage" data-year="2">
+            <img src="images/missions/year-2/Banner/mural.webp" alt="" loading="lazy" decoding="async" style="grid-area: mural; rotate: -14deg">
+            <img src="images/missions/year-2/Banner/night.webp" alt="" loading="lazy" decoding="async" style="grid-area: night; rotate: 11deg">
+            <img src="images/missions/year-2/Banner/bridge.webp" alt="" loading="lazy" decoding="async" style="grid-area: bridge; rotate: -12deg; object-position: 51% 58%">
+            <img src="images/missions/year-2/Banner/tacos.webp" alt="" loading="lazy" decoding="async" style="grid-area: tacos; rotate: 8deg">
+            <img src="images/missions/year-2/Banner/autumn.webp" alt="" loading="lazy" decoding="async" style="grid-area: autumn; rotate: 16deg; object-position: 49% 58%">
+            <img src="images/missions/year-2/Banner/alley.webp" alt="" loading="lazy" decoding="async" style="grid-area: alley; rotate: -12deg">
+            <img src="images/missions/year-2/Banner/dusk.webp" alt="" loading="lazy" decoding="async" style="grid-area: dusk; rotate: -7deg; object-position: 46% 41%">
+            <img src="images/missions/year-2/Banner/sign.webp" alt="" loading="lazy" decoding="async" style="grid-area: sign; rotate: 14deg; object-position: 55% 55%">
+            <img src="images/missions/year-2/Banner/leaves.webp" alt="" loading="lazy" decoding="async" style="grid-area: leaves; rotate: 7deg">
+            <img src="images/missions/year-2/Banner/kitchen.webp" alt="" loading="lazy" decoding="async" style="grid-area: kitchen; rotate: -12deg; object-position: 50% 67%">
+            <img src="images/missions/year-2/Banner/lights.webp" alt="" loading="lazy" decoding="async" style="grid-area: lights; rotate: 13deg">
+            <img src="images/missions/year-2/Banner/sky.webp" alt="" loading="lazy" decoding="async" style="grid-area: sky; rotate: -10deg">
+            <img src="images/missions/year-2/Banner/sunset.webp" alt="" loading="lazy" decoding="async" style="grid-area: sunset; rotate: 14deg; object-position: 50% 28%">
+            <img src="images/missions/year-2/Banner/arena.webp" alt="" loading="lazy" decoding="async" style="grid-area: arena; rotate: 9deg; object-position: 52% 67%">
+            <img src="images/missions/year-2/Banner/class.webp" alt="" loading="lazy" decoding="async" style="grid-area: class; rotate: -11deg">
+            <img src="images/missions/year-2/Banner/mirror.webp" alt="" loading="lazy" decoding="async" style="grid-area: mirror; rotate: -16deg; object-position: 46% 27%">
+            <img src="images/missions/year-2/Banner/capitol.webp" alt="" loading="lazy" decoding="async" style="grid-area: capitol; rotate: -5deg; object-position: 50% 66%">
+            <img src="images/missions/year-2/Banner/reflection.webp" alt="" loading="lazy" decoding="async" style="grid-area: reflection; rotate: 9deg; object-position: 40% 45%">
+            <img src="images/missions/year-2/Banner/selfie.webp" alt="" loading="lazy" decoding="async" style="grid-area: selfie; rotate: -17deg">
+            <img src="images/missions/year-2/Banner/phone.webp" alt="" loading="lazy" decoding="async" style="grid-area: phone; rotate: 14deg">
+            <img src="images/missions/year-2/Banner/hall.webp" alt="" loading="lazy" decoding="async" style="grid-area: hall; rotate: -15deg; object-position: 50% 44%">
+            <img src="images/missions/year-2/Banner/studio.webp" alt="" loading="lazy" decoding="async" style="grid-area: studio; rotate: 9deg; object-position: 49% 46%">
+            <img src="images/missions/year-2/Banner/hood.webp" alt="" loading="lazy" decoding="async" style="grid-area: hood; rotate: -9deg; object-position: 50% 41%">
+            <img src="images/missions/year-2/Banner/park.webp" alt="" loading="lazy" decoding="async" style="grid-area: park; rotate: 6deg; translate: -18% -5%; object-position: 53% 70%">
+            <img src="images/missions/year-2/Banner/board.webp" alt="" loading="lazy" decoding="async" style="grid-area: board; rotate: -8deg; object-position: 52% 56%">
+            <img src="images/missions/year-2/Banner/red.webp" alt="" loading="lazy" decoding="async" style="grid-area: red; rotate: 9deg; translate: 5% 0; object-position: 50% 64%">
+            <img src="images/missions/year-2/Banner/group.webp" alt="" loading="lazy" decoding="async" style="grid-area: group; rotate: 8deg; translate: -3% 2%; object-position: 45% 56%">
+            <img src="images/missions/year-2/Banner/pair.webp" alt="" loading="lazy" decoding="async" style="grid-area: pair; rotate: -7deg; translate: -8% -2%; object-position: 50% 26%">
+            <div class="quest-sideways" style="grid-area: stands; rotate: 10deg; --turn: -90deg">
+              <img src="images/missions/year-2/Banner/stands.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <img src="images/missions/year-2/Banner/trio.webp" alt="" loading="lazy" decoding="async" style="grid-area: trio; rotate: 7deg; translate: 2% 3%; object-position: 42% 54%">
+            <img src="images/missions/year-2/Banner/team.webp" alt="" loading="lazy" decoding="async" style="grid-area: team; rotate: -8deg; translate: 1% 2%; object-position: 50% 45%">
+            <img src="images/missions/year-2/Banner/sun.webp" alt="" loading="lazy" decoding="async" style="grid-area: sun; rotate: -7deg; translate: -6% 0; object-position: 50% 25%">
+            <img src="images/missions/year-2/Banner/tunnel.webp" alt="" loading="lazy" decoding="async" style="grid-area: tunnel; rotate: 6deg; translate: 0 -2%; object-position: 47% 66%">
+            <img src="images/missions/year-2/Banner/stadium.webp" alt="" loading="lazy" decoding="async" style="grid-area: stadium; rotate: -9deg; translate: -1% 0; object-position: 48% 61%">
+            <img src="images/missions/year-2/Banner/friends.webp" alt="" loading="lazy" decoding="async" style="grid-area: friends; rotate: 6deg; translate: 0 -8%; object-position: 48% 56%">
+            <img src="images/missions/year-2/Banner/gathering.webp" alt="" loading="lazy" decoding="async" style="grid-area: gathering; rotate: -10deg; translate: 1% -4%; object-position: 32% 39%">
+            <img src="images/missions/year-2/Banner/sofa.webp" alt="" loading="lazy" decoding="async" style="grid-area: sofa; rotate: 6deg; translate: 6% -6%; object-position: 48% 40%">
           </div>
-        </article>
+          <div class="quest-collage" data-year="1">
+            <img src="images/missions/year-1/Banner/lamp.webp" alt="" loading="lazy" decoding="async" style="grid-area: lamp; rotate: -12deg">
+            <img src="images/missions/year-1/Banner/bags.webp" alt="" loading="lazy" decoding="async" style="grid-area: bags; rotate: 6deg">
+            <img src="images/missions/year-1/Banner/road.webp" alt="" loading="lazy" decoding="async" style="grid-area: road; rotate: -9deg">
+            <img src="images/missions/year-1/Banner/angel.webp" alt="" loading="lazy" decoding="async" style="grid-area: angel; rotate: 16deg; object-position: 50% 42%">
+            <img src="images/missions/year-1/Banner/barber.webp" alt="" loading="lazy" decoding="async" style="grid-area: barber; rotate: -10deg; object-position: 45% 35%">
+            <img src="images/missions/year-1/Banner/dinner.webp" alt="" loading="lazy" decoding="async" style="grid-area: dinner; rotate: -8deg">
+            <img src="images/missions/year-1/Banner/bowl.webp" alt="" loading="lazy" decoding="async" style="grid-area: bowl; rotate: 12deg; object-position: 50% 60%">
+            <img src="images/missions/year-1/Banner/winter.webp" alt="" loading="lazy" decoding="async" style="grid-area: winter; rotate: 6deg">
+            <img src="images/missions/year-1/Banner/night.webp" alt="" loading="lazy" decoding="async" style="grid-area: night; rotate: -12deg; object-position: 50% 39%">
+            <img src="images/missions/year-1/Banner/snowmen.webp" alt="" loading="lazy" decoding="async" style="grid-area: snowmen; rotate: 8deg; object-position: 50% 46%">
+            <img src="images/missions/year-1/Banner/lantern.webp" alt="" loading="lazy" decoding="async" style="grid-area: lantern; rotate: 14deg; object-position: 64% 74%">
+            <img src="images/missions/year-1/Banner/ink.webp" alt="" loading="lazy" decoding="async" style="grid-area: ink; rotate: 10deg; object-position: 50% 60%">
+            <img src="images/missions/year-1/Banner/shop.webp" alt="" loading="lazy" decoding="async" style="grid-area: shop; rotate: -17deg; object-position: 50% 27%">
+            <img src="images/missions/year-1/Banner/blue.webp" alt="" loading="lazy" decoding="async" style="grid-area: blue; rotate: 12deg; translate: -12% 0; object-position: 50% 61%">
+            <img src="images/missions/year-1/Banner/class.webp" alt="" loading="lazy" decoding="async" style="grid-area: class; rotate: 8deg; object-position: 70% 40%">
+            <img src="images/missions/year-1/Banner/bw.webp" alt="" loading="lazy" decoding="async" style="grid-area: bw; rotate: 9deg; object-position: 52% 44%">
+            <img src="images/missions/year-1/Banner/lunch.webp" alt="" loading="lazy" decoding="async" style="grid-area: lunch; rotate: -10deg; object-position: 50% 8%">
+            <img src="images/missions/year-1/Banner/trio.webp" alt="" loading="lazy" decoding="async" style="grid-area: trio; rotate: -12deg; object-position: 50% 54%">
+            <img src="images/missions/year-1/Banner/tower.webp" alt="" loading="lazy" decoding="async" style="grid-area: tower; rotate: 5deg; object-position: 50% 32%">
+            <img src="images/missions/year-1/Banner/mirror.webp" alt="" loading="lazy" decoding="async" style="grid-area: mirror; rotate: -7deg; object-position: 50% 20%">
+            <img src="images/missions/year-1/Banner/guitar.webp" alt="" loading="lazy" decoding="async" style="grid-area: guitar; rotate: -14deg; object-position: 35% 44%">
+            <img src="images/missions/year-1/Banner/red.webp" alt="" loading="lazy" decoding="async" style="grid-area: red; rotate: 12deg; translate: 1% 4%; object-position: 50% 8%">
+            <img src="images/missions/year-1/Banner/arcade.webp" alt="" loading="lazy" decoding="async" style="grid-area: arcade; rotate: 5deg; object-position: 58% 50%">
+            <img src="images/missions/year-1/Banner/hat.webp" alt="" loading="lazy" decoding="async" style="grid-area: hat; rotate: 15deg; object-position: 50% 11%">
+            <img src="images/missions/year-1/Banner/walk.webp" alt="" loading="lazy" decoding="async" style="grid-area: walk; rotate: 9deg; translate: -2% -2%; object-position: 17% 52%">
+            <img src="images/missions/year-1/Banner/bloom.webp" alt="" loading="lazy" decoding="async" style="grid-area: bloom; rotate: -6deg; object-position: 50% 55%">
+            <img src="images/missions/year-1/Banner/group.webp" alt="" loading="lazy" decoding="async" style="grid-area: group; rotate: -10deg; translate: 0 0; object-position: 50% 45%">
+            <img src="images/missions/year-1/Banner/peace.webp" alt="" loading="lazy" decoding="async" style="grid-area: peace; rotate: 13deg; translate: 2% 7%; object-position: 52% 14%">
+            <div class="quest-sideways" style="grid-area: books; rotate: -9deg; translate: -1% -8%">
+              <img src="images/missions/year-1/Banner/books.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <img src="images/missions/year-1/Banner/game.webp" alt="" loading="lazy" decoding="async" style="grid-area: game; rotate: -13deg; translate: 8% 7%; object-position: 78% 58%">
+            <img src="images/missions/year-1/Banner/takeout.webp" alt="" loading="lazy" decoding="async" style="grid-area: takeout; rotate: 9deg; translate: -4% -1%; object-position: 100% 22%">
+            <img src="images/missions/year-1/Banner/friends.webp" alt="" loading="lazy" decoding="async" style="grid-area: friends; rotate: 8deg; translate: -3% 0; object-position: 57% 37%">
+          </div>
+        </div>
+        <h2 id="portfolio-heading">Mission Archive</h2>
+        <p class="quest-label"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg>Main Quest</p>
+        <p class="quest-motto">With each project, learn a new skill. Use games as stepping stones to expand my skill set instead of trying to finish a full game every time.</p>
       </div>
-      <p class="mission-return"><a href="#welcome">Back to Main Menu</a></p>
+      <div class="quest-layout">
+        <div class="quest-index" hidden>
+          <p class="quest-label"><svg class="quest-icon" aria-hidden="true"><use href="#quest-book"></use></svg>Quest log</p>
+          <div class="quest-years" role="tablist" aria-label="Degree years" aria-orientation="vertical"></div>
+        </div>
+        <div class="quest-pages">
+          <div class="quest-chapter" id="quest-prologue">
+            <h3>
+              <span class="quest-marker" aria-hidden="true"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg></span>
+              <span class="quest-caption"><span class="year-number">Year 1</span><strong>Prologue</strong><span>Learning Unity and C#</span></span>
+            </h3>
+            <div class="quest-bar">
+              <div class="quest-tabs" role="tablist" aria-label="Prologue parts"></div>
+              <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg>Completed</span>
+            </div>
+            <article id="quest-prologue-1">
+              <h4><span>Part 1</span> The First Semester</h4>
+              <p>Get used to living alone in a new country, make friends, and become more media literate. Learn Unity properly and start making games.</p>
+              <div class="quest-objective" data-course="CAS 117">
+                <h5><span>Objective 1</span> CAS 117 · Games and Interactivity</h5>
+                <a class="sidequest" href="https://palash-mathur.itch.io/2d-shooter-final-build" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>2D Shooter</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://palash-mathur.itch.io/2d-platformer-final-build" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>2D Platformer</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+              <div class="quest-objective" data-course="MI 101">
+                <h5><span>Objective 2</span> MI 101 · Understanding Media &amp; Info</h5>
+                <a class="sidequest" href="https://docs.google.com/document/d/1PLOHI90ZhPHAhe3xDYtbj6E5YgHmUDQ9/edit?usp=sharing&amp;ouid=112985522787730521637&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>News Comparison Essay on “How Has the Immigration Influx Impacted Schools?”</strong><span>Read essay</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+              <div class="quest-objective" data-course="Winter Break">
+                <h5><span>Independent</span> Winter Break</h5>
+                <a class="sidequest" href="https://palash-mathur.itch.io/late-night-shenanigans" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Late Night Shenanigans</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+            </article>
+            <article id="quest-prologue-2">
+              <h4><span>Part 2</span> It’s so cold. You’re not ready for this lmao</h4>
+              <p>Learn to write production-quality code, build more projects, and play games across different genres to get better at game design.</p>
+              <div class="quest-objective" data-course="MI 111">
+                <h5><span>Objective 1</span> MI 111 · Games Literacy</h5>
+                <a class="sidequest" href="https://drive.google.com/drive/folders/1sfZs-JjcoP8Rfco4E_4BVThUIHS7CFb5?usp=sharing" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Reflection Essays on Games</strong><span>Read essays on Google Drive</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+              <div class="quest-objective" data-course="MI 231">
+                <h5><span>Objective 2</span> MI 231 · Game and Interactive Media Dev</h5>
+                <a class="sidequest" href="https://palash-mathur.itch.io/mi-231-space-shmup-pt2-palash-mathur" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>SPACE SHMUP</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://palash-mathur.itch.io/mi-231-prospector-pt2-palash-mathur" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Prospector</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://palash-mathur.itch.io/mi-231-celeste-classic" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Celeste Classic</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://palash-mathur.itch.io/mi-231-final-game-project-tactical-break" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Tactical Break</strong><span>View on itch.io</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="quest-chapter" id="quest-act-1">
+            <h3>
+              <span class="quest-marker" aria-hidden="true"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg></span>
+              <span class="quest-caption"><span class="year-number">Year 2</span><strong>Act 1</strong><span>Expanding Skills Beyond Coding</span></span>
+            </h3>
+            <div class="quest-bar">
+              <div class="quest-tabs" role="tablist" aria-label="Act 1 parts"></div>
+              <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-check"></use></svg>Completed</span>
+            </div>
+            <article id="quest-act-1-1">
+              <h4><span>Part 1</span> Realize you’re shit at design, lol</h4>
+              <p>Take classes outside my coding comfort zone and learn to be a better designer.</p>
+              <div class="quest-objective" data-course="CAS 112">
+                <h5><span>Objective 1</span> CAS 112 · Story, Sound and Motion</h5>
+                <a class="sidequest" href="https://drive.google.com/file/d/1qogrvFfdds_G720itF38jCFIPYaKWUoA/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Audio Play</strong><span>Listen on Google Drive</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://youtu.be/BsM0td9-oPw" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Short Movie</strong><span>Watch on YouTube</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://youtu.be/55VvrU_Q5-A" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Music Video</strong><span>Watch on YouTube</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://drive.google.com/file/d/10pZ2ZSH1UFEevz9IHlZyDCe9cVt95Kc6/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Movie Poster in Photoshop</strong><span>View poster on Google Drive</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+              <div class="quest-objective" data-course="MI 230">
+                <h5><span>Objective 2</span> MI 230 · Game Design</h5>
+                <a class="sidequest" href="https://youtu.be/1Lhd4_qo5sI" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Parry Hero</strong><span>Watch on YouTube</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+              <div class="quest-objective" data-course="MI 339">
+                <h5><span>Objective 3</span> MI 339 · Games and Society</h5>
+                <a class="sidequest" href="https://youtu.be/7IrFhNgK31I" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Magic Circles and Destiny 2</strong><span>Watch video essay on YouTube</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+            </article>
+            <article id="quest-act-1-2">
+              <h4><span>Part 2</span> Time to apply what you’ve learned and see if you’ve gotten better</h4>
+              <p>Take on a challenging class that puts my new design and programming skills to the test.</p>
+              <div class="quest-objective" data-course="MI 431">
+                <h5><span>Objective 1</span> MI 431 · Advanced Game Development</h5>
+                <a class="sidequest" href="https://mediaspace.msu.edu/media/MI+431+Week+5+Monday+-+Proj+1+Creative+Presentations+Group+1.mp4/1_w10jo8qo?st=2280" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Parry Hero – Lighting Update</strong><span>Watch presentation at 38:00</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://mediaspace.msu.edu/media/t/1_z6bxtzyx?st=3870" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Parry Hero – Sound Reactive Lighting</strong><span>Watch presentation at 1:04:30</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://mediaspace.msu.edu/media/t/1_fxwftcm6?st=2970" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Parry Hero – Level Generation</strong><span>Watch presentation at 49:30</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+                <a class="sidequest" href="https://mediaspace.msu.edu/media/t/1_521ur6j2?st=2160" target="_blank" rel="noopener noreferrer">
+                  <span class="sidequest-copy"><strong>Parry Hero – Event Queue</strong><span>Watch presentation at 36:00</span></span>
+                  <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg><span class="sr-only">Opens in a new tab</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="quest-chapter is-current" id="quest-act-2">
+            <h3>
+              <span class="quest-marker" aria-hidden="true"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg></span>
+              <span class="quest-caption"><span class="year-number">Year 3</span><strong>Act 2</strong><span>Team Projects</span></span>
+            </h3>
+            <div class="quest-bar">
+              <div class="quest-tabs" role="tablist" aria-label="Act 2 parts"></div>
+              <span class="quest-status"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg>In progress</span>
+            </div>
+            <article id="quest-act-2-1">
+              <h4><span>Part 1</span> Now that you’re happy with your skills, focus on team projects</h4>
+              <p>Get used to working on a team, learn project management and leadership, and bring everyone’s work together into complete, cohesive projects.</p>
+              <p class="quest-pending"><svg class="quest-icon" aria-hidden="true"><use href="#quest-compass"></use></svg>In progress</p>
+            </article>
+          </div>
+          <div class="quest-chapter" id="quest-act-3" data-locked>
+            <h3>
+              <span class="quest-marker" aria-hidden="true"><svg class="quest-icon" aria-hidden="true"><use href="#quest-lock"></use></svg></span>
+              <span class="quest-caption"><span class="year-number">Year 4</span><strong>Act 3</strong><span>Coming soon</span></span>
+            </h3>
+          </div>
+        </div>
+      </div>
+      <dialog id="project-detail" aria-labelledby="project-title">
+        <div class="project-bar">
+          <button type="button" id="all-objectives">← All objectives</button>
+          <div class="project-controls">
+            <button type="button" id="prev-project" aria-label="Previous project in this class"><svg class="quest-icon" aria-hidden="true"><use href="#quest-right"></use></svg></button>
+            <span id="project-counter"></span>
+            <button type="button" id="next-project" aria-label="Next project in this class"><svg class="quest-icon" aria-hidden="true"><use href="#quest-right"></use></svg></button>
+            <button type="button" id="close-project" aria-label="Close Sidequest" autofocus>×</button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div aria-live="polite" aria-atomic="true">
+            <p id="project-context"></p>
+            <h3 id="project-title"></h3>
+          </div>
+          <div class="project-overview">
+            <div>
+              <h4>What I made</h4>
+              <p id="project-what"></p>
+              <h4>Why I made it</h4>
+              <p id="project-why"></p>
+            </div>
+            <a id="project-link" target="_blank" rel="noopener noreferrer">
+              <img id="project-image" alt="" width="480" height="300">
+              <span><b id="project-link-label">View project</b> <svg class="quest-icon" aria-hidden="true"><use href="#quest-external"></use></svg></span>
+              <span class="sr-only">Opens in a new tab</span>
+            </a>
+          </div>
+          <h4>What I learned</h4>
+          <p id="project-lesson"></p>
+          <div id="project-skills" role="group" aria-labelledby="project-skills-label">
+            <div class="project-skill-heading">
+              <h4 id="project-skills-label"><svg class="quest-icon" aria-hidden="true"><use href="#quest-branch"></use></svg> Skills unlocked</h4>
+              <span>View in Skill Tree</span>
+            </div>
+            <div id="project-skill-list"></div>
+          </div>
+        </div>
+      </dialog>
+      <div class="quest-footer"><a href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a></div>
     </section>
 
     <!-- AI assistance: generated and refined the contact directory and end credits layout.
          Source: OpenAI, ChatGPT/Codex assistance, https://chatgpt.com/ (2026-11-12). -->
     <section id="contact" aria-labelledby="contact-heading">
-      <div class="contact-topline"><span>PM / COMMUNICATIONS</span><span>END OF TRANSMISSION</span></div>
       <div class="contact-layout">
         <div class="contact-intro">
-          <p class="contact-eyebrow">YOU MADE IT TO THE END.</p>
-          <h2 id="contact-heading">LET'S BUILD<br><span>SOMETHING.</span></h2>
+          <h2 id="contact-heading">Let’s build<br> <span>something.</span></h2>
+          <p class="contact-eyebrow screen-label">YOU MADE IT TO THE END.</p>
           <p class="contact-copy">Talk games. Trade ideas. Make something cool.<br>Or just drop in and say hi.</p>
           <div class="contact-signature"><span class="contact-monogram" aria-hidden="true">PM</span><div><h3>Palash Mathur</h3><p>Games and Interactive Media<br>Michigan State University</p></div></div>
         </div>
         <div class="contact-terminal">
-          <div class="contact-terminal-bar"><span><i aria-hidden="true"></i> CONTACT DIRECTORY</span><span aria-hidden="true">[ 03 ]</span></div>
-          <p class="contact-terminal-prompt" aria-hidden="true">&gt; choose_a_channel</p>
-          <a class="contact-email" href="mailto:mathurpa@msu.edu"><span class="contact-channel-label">01 / EMAIL</span><strong>mathurpa@msu.edu</strong><span class="contact-channel-note">Start a conversation <span aria-hidden="true">&#8599;</span></span></a>
+          <div class="contact-terminal-bar screen-label"><span><i aria-hidden="true"></i> CONTACT DIRECTORY</span><span>03 CHANNELS</span></div>
+          <a class="contact-email" href="mailto:mathurpa@msu.edu"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm0 1 10 8 10-8"/></svg></span><span class="contact-channel-label">01 / EMAIL</span><strong>mathurpa@msu.edu</strong><span class="contact-channel-note">Start a conversation</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-external"></use></svg></a>
           <ul class="contact-channels" aria-label="Find me online">
-            <li><a href="https://github.com/GoodGuyGreeny" target="_blank" rel="noopener noreferrer"><span class="contact-channel-label">02 / GITHUB</span><strong>GoodGuyGreeny</strong><span class="contact-channel-note">Explore the code <span aria-hidden="true">&#8599;</span></span></a></li>
-            <li><a href="https://palash-mathur.itch.io" target="_blank" rel="noopener noreferrer"><span class="contact-channel-label">03 / ITCH.IO</span><strong>palash-mathur</strong><span class="contact-channel-note">Explore the games <span aria-hidden="true">&#8599;</span></span></a></li>
+            <li><a href="https://github.com/GoodGuyGreeny" target="_blank" rel="noopener noreferrer"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m0 0c0-6 12-1 12-7"/></svg></span><span class="contact-channel-label">02 / GITHUB</span><strong>GoodGuyGreeny</strong><span class="contact-channel-note">Explore the code</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-external"></use></svg></a></li>
+            <li><a href="https://palash-mathur.itch.io" target="_blank" rel="noopener noreferrer"><span class="menu-symbol" aria-hidden="true"><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6q8-2 16 0l2 5q0 3-3 3-2 0-2.5-2-2 4-4.5 0-2.5 4-4.5 0Q7 14 5 14q-3 0-3-3Zm0 10v4h16v-4"/></svg></span><span class="contact-channel-label">03 / ITCH.IO</span><strong>palash-mathur</strong><span class="contact-channel-note">Explore the games</span><svg class="screen-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#quest-external"></use></svg></a></li>
           </ul>
           <p class="contact-terminal-end" aria-hidden="true">NO QUEST TOO SMALL. <span>_</span></p>
         </div>
       </div>
-      <div class="contact-outro"><p>Thanks for playing.<span>There's always another project.</span></p><a class="credits-link" href="#welcome"><span aria-hidden="true">&#8592;</span> Return to Main Menu</a></div>
+      <div class="contact-outro screen-footer"><a class="screen-back" href="#welcome"><span aria-hidden="true">&#8592;</span> Back to Main Menu</a><p>Thanks for playing.<span>There's always another project.</span></p></div>
     </section>
   </main>
 

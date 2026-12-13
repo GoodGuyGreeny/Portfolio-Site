@@ -6,6 +6,50 @@
 (() => {
   "use strict";
   const root = document.documentElement;
+  // Read motion preferences before the first paint, including on deep links.
+  const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let motion = null;
+  let skipIntro = false;
+  try {
+    const saved = localStorage.getItem("portfolio-motion");
+    if (saved === "on" || saved === "off") motion = saved;
+    skipIntro = localStorage.getItem("portfolio-skip-intro") === "true";
+  } catch {
+    // The switches still work for this visit when storage is unavailable.
+  }
+  const currentMotion = () => motion ?? (systemMotion.matches ? "off" : "on");
+  root.dataset.motion = currentMotion();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const skip = document.getElementById("skip-intro-toggle");
+    const animations = document.getElementById("animations-toggle");
+    function save(key, value) {
+      try { localStorage.setItem(key, value); } catch { /* Session only. */ }
+    }
+    function applyMotion() {
+      root.dataset.motion = currentMotion();
+      animations.checked = root.dataset.motion === "off";
+      document.dispatchEvent(new Event("portfolio-motion-change"));
+    }
+    skip.checked = skipIntro;
+    animations.checked = root.dataset.motion === "off";
+    skip.addEventListener("change", () => save("portfolio-skip-intro", String(skip.checked)));
+    animations.addEventListener("change", () => {
+      motion = animations.checked ? "off" : "on";
+      save("portfolio-motion", motion);
+      applyMotion();
+    });
+    systemMotion.addEventListener("change", () => {
+      if (motion === null) applyMotion();
+    });
+  }, { once: true });
+
+  // Only Skip intro bypasses startup. Motion preferences apply to the site after it.
+  if (skipIntro) {
+    // Deferred scripts can still run the selected section's normal entrance.
+    document.addEventListener("DOMContentLoaded", () => document.dispatchEvent(new Event("portfolio-ready")), { once: true });
+    return;
+  }
   root.classList.add("booting");
   let overlay;
   let typing;
@@ -36,7 +80,7 @@
     const complete = () => {
       cleanup();
       if (skipHadFocus) {
-        const heading = document.querySelector("main > section.is-target h2, #home h2");
+        const heading = document.querySelector("main .is-target")?.closest("main > section")?.querySelector("h2") || document.querySelector("#home h2");
         if (heading) {
           heading.setAttribute("tabindex", "-1");
           heading.focus({ preventScroll: true });
@@ -77,7 +121,14 @@
     overlay.setAttribute("aria-label", "Portfolio startup");
     overlay.innerHTML = '<div class="boot-screen__scanlines" aria-hidden="true"></div><div class="boot-screen__content"><p class="boot-screen__tag" aria-hidden="true">PM / PERSONAL TERMINAL</p><h2 class="boot-screen__title" aria-label="Palash Mathur Portfolio"><span class="boot-screen__typed" aria-hidden="true"></span></h2><p class="boot-screen__status" aria-hidden="true"></p><div class="boot-screen__track" aria-hidden="true"><span></span></div></div><button class="boot-screen__skip" type="button">SKIP INTRO <span aria-hidden="true">[ESC]</span></button>';
     document.body.append(overlay);
-    overlay.querySelector("button").addEventListener("click", () => finish(true));
+    const skipButton = overlay.querySelector("button");
+    skipButton.addEventListener("click", () => finish(true));
+    // Fragment navigation can move focus back to the body after DOMContentLoaded.
+    const focusSkip = () => {
+      if (!finished && document.activeElement === document.body) skipButton.focus({ preventScroll: true });
+    };
+    focusSkip();
+    window.addEventListener("load", () => requestAnimationFrame(focusSkip), { once: true });
     document.addEventListener("keydown", onKey);
     const status = overlay.querySelector(".boot-screen__status");
     const progress = overlay.querySelector(".boot-screen__track span");

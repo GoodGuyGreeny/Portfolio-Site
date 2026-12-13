@@ -14,7 +14,7 @@
   let selection = 0;
 
   function animateProfile() {
-    if (!window.gsap) return;
+    if (!window.gsap || document.documentElement.dataset.motion === "off") return;
     if (entrance) entrance.kill();
     const elements = profile.querySelectorAll(".dossier-visual, .dossier-eyebrow, .dossier-name, .dossier-facts, .dossier-interests, .dossier-quote");
     window.gsap.set(elements, { clearProps: "opacity,transform" });
@@ -37,7 +37,7 @@
     portrait.src = image.src;
     portrait.alt = "Palash Mathur, portrait photo " + number;
     profile.querySelector(".portrait-id").textContent = "PM_0" + number + " / VISUAL RECORD";
-    if (window.gsap) {
+    if (window.gsap && document.documentElement.dataset.motion !== "off") {
       photoAnimation = window.gsap.fromTo(portrait, { opacity: 0.35 }, { opacity: 1, duration: 0.3 });
       window.gsap.killTweensOf(scan);
       window.gsap.fromTo(scan, { yPercent: -100 }, { yPercent: 700, duration: 0.7, ease: "none" });

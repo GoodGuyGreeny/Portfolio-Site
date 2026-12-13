@@ -428,345 +428,6 @@ main > section {
   }
 }
 
-/*
-AI-ASSISTED CHANGE — Mobile Character Profile
-
-Design intent:
-I wanted the mobile About page to read like a character dossier instead of four
-large photos stacked vertically.
-
-Prompt:
-Update only style.css. Below 768px, use the first portrait as the featured image,
-show the profile stats underneath, arrange the other three photos as a compact
-gallery, keep the biography below the gallery, and center the return button.
-Preserve the existing desktop two-column About layout at 768px and above.
-
-The CSS below implements that responsive Character Profile layout.
-*/
-@media (max-width: 767px) {
-  #about {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto auto auto auto auto;
-    gap: 0.75rem;
-    align-content: start;
-    align-items: start;
-  }
-
-  #about > h2 {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    margin: 0;
-  }
-
-  #about > .photo-collage {
-    display: contents;
-  }
-
-  #about > .photo-collage img {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    margin: 0;
-    border: 2px solid var(--color-red-dark);
-    border-radius: 4px;
-    object-fit: cover;
-  }
-
-  #about > .photo-collage img:first-child {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: min(100%, 340px);
-    height: auto;
-    max-height: 260px;
-    aspect-ratio: 4 / 3;
-    justify-self: center;
-  }
-
-  #about > dl {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0.65rem 0.8rem;
-  }
-
-  #about > dl dt {
-    margin-top: 0.35rem;
-    line-height: 1.2;
-  }
-
-  #about > dl dd {
-    margin-bottom: 0.35rem;
-    padding-bottom: 0.3rem;
-    line-height: 1.35;
-  }
-
-  #about > .photo-collage img:nth-child(2) {
-    grid-column: 1;
-    grid-row: 4;
-  }
-
-  #about > .photo-collage img:nth-child(3) {
-    grid-column: 2;
-    grid-row: 4;
-  }
-
-  #about > .photo-collage img:nth-child(4) {
-    grid-column: 3;
-    grid-row: 4;
-  }
-
-  #about > .photo-collage img:nth-child(n + 2) {
-    height: auto;
-    max-height: 110px;
-    aspect-ratio: 1;
-  }
-
-  #about > blockquote {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    margin: 0;
-    padding: 0.75rem 0.9rem;
-  }
-
-  #about > p {
-    grid-column: 1 / -1;
-    grid-row: 6;
-    justify-self: center;
-    margin: 0.5rem 0 0.75rem;
-    text-align: center;
-  }
-}
-
-/* 6. Home / Title Screen */
-#home {
-  min-height: 100vh;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding-top: 2.5rem;
-  padding-bottom: 7rem;
-  border-top: 0;
-  border-bottom: 0;
-
-  background:
-    radial-gradient(ellipse at 50% 30%, rgb(227 79 93 / 17%), transparent 58%),
-    radial-gradient(ellipse at 92% 88%, rgb(99 230 151 / 6%), transparent 32%),
-    linear-gradient(145deg, rgb(43 16 24 / 70%), rgb(9 5 7 / 34%));
-
-  box-shadow:
-    inset 0 0 44px rgb(227 79 93 / 8%),
-    0 0 12px rgb(227 79 93 / 12%);
-
-  text-align: center;
-}
-
-#home h2 {
-  border: 0;
-  color: var(--color-accent);
-  font-size: 3.25rem;
-  text-shadow: 0 0 26px rgb(99 230 151 / 34%);
-}
-
-#home > p {
-  margin: 1.25rem auto 1.75rem;
-  color: var(--color-text);
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1.4rem;
-}
-
-.play-button {
-  min-width: 11rem;
-  padding: 0.9rem 1.75rem;
-  border: 2px solid var(--color-green-primary);
-  background: var(--color-green-primary);
-  box-shadow: var(--shadow-green);
-  color: var(--color-background);
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.main-menu .menu-option,
-.codex-navigation a,
-.stats-navigation a,
-#portfolio .mission-card a,
-#contact li a,
-section > p > a,
-.play-button {
-  box-shadow: 0 0 10px rgb(99 230 151 / 14%), inset 0 0 7px rgb(99 230 151 / 8%);
-}
-
-/* 7. Welcome / Main Menu */
-#welcome {
-  min-height: 100vh;
-  box-sizing: border-box;
-  border-bottom: 0;
-  border-top: 0;
-  text-align: center;
-}
-
-.main-menu ul {
-  max-width: 32rem;
-  margin: 1.5rem auto;
-}
-
-.main-menu li {
-  display: block;
-  margin: 0.4rem auto;
-}
-
-.main-menu .menu-option {
-  display: block;
-  max-width: 28rem;
-  margin: 0 auto;
-  padding: 0.65rem 1rem;
-  border-color: var(--color-red-dark);
-  background: linear-gradient(100deg, rgb(70 19 29 / 64%), rgb(22 9 13 / 72%));
-  color: var(--color-green-soft);
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1.15rem;
-}
-
-#welcome > p {
-  margin-top: 1rem;
-  margin-right: auto;
-  margin-bottom: 0;
-  margin-left: auto;
-}
-
-.codex-navigation,
-.stats-navigation {
-  margin-bottom: 1.25rem;
-  text-align: center;
-}
-
-.codex-navigation a,
-.stats-navigation a {
-  border-color: var(--color-border);
-  background: var(--color-panel);
-  color: var(--color-green-soft);
-  font-family: 'Chakra Petch', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding-top: 0.4rem;
-  padding-bottom: 0.4rem;
-}
-
-/* 8. About / Character Profile */
-#about {
-  min-height: 100vh;
-  box-sizing: border-box;
-  border-bottom: 0;
-  border-top: 0;
-}
-
-#about > h2 {
-  color: var(--color-red-primary);
-  text-shadow: 0 0 12px rgb(227 79 93 / 22%);
-}
-
-.photo-collage {
-  margin: 1rem 0;
-  padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  background: linear-gradient(135deg, rgb(70 19 29 / 48%), rgb(9 5 7 / 82%));
-  text-align: center;
-}
-
-.photo-collage img {
-  display: block;
-  width: min(100%, 340px);
-  margin: 1rem auto;
-  border: 2px solid var(--color-red-dark);
-  border-radius: 6px;
-  filter: saturate(0.82) contrast(1.04);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 42%), 0 0 12px rgb(227 79 93 / 12%);
-  transition: filter 180ms ease, box-shadow 180ms ease;
-}
-
-#about dl {
-  max-width: 680px;
-  margin: 1rem 0;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  border-color: var(--color-red-dark);
-  background: linear-gradient(145deg, var(--color-panel-raised), var(--color-background-secondary));
-  box-shadow: inset 0 0 22px rgb(227 79 93 / 7%);
-}
-
-#about dt {
-  margin-top: 0.45rem;
-  color: var(--color-green-soft);
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-#about dd {
-  margin-left: 0;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgb(255 77 77 / 22%);
-  color: var(--color-text);
-}
-
-#about blockquote p {
-  margin: 0;
-}
-
-/* 9. What I Love / Codex */
-#what-i-love {
-  min-height: 100vh;
-  box-sizing: border-box;
-  border-bottom: 0;
-  border-top: 0;
-}
-
-#what-i-love > h2 {
-  color: var(--color-red-primary);
-  text-shadow: 0 0 12px rgb(227 79 93 / 22%);
-}
-
-#what-i-love > nav {
-  margin-bottom: 1.25rem;
-  text-align: center;
-}
-
-#what-i-love .codex-entry {
-  margin: 1rem 0;
-  padding: 1.15rem;
-  border: 1px solid rgb(227 79 93 / 38%);
-  border-radius: 4px;
-  border-color: rgb(227 79 93 / 38%);
-  background:
-    repeating-linear-gradient(0deg, rgb(220 165 175 / 2%) 0, rgb(220 165 175 / 2%) 1px, transparent 1px, transparent 6px),
-    linear-gradient(135deg, rgb(43 16 24 / 96%), rgb(22 9 13 / 96%));
-  box-shadow: inset 3px 0 var(--color-red-dark);
-}
-
-#what-i-love .codex-entry h3 {
-  margin-top: 0;
-  color: var(--color-green-soft);
-  text-shadow: 0 0 14px rgb(99 230 151 / 18%);
-}
-
-#what-i-love .codex-entry p:last-child {
-  margin-bottom: 0;
-}
-
-#what-i-love .codex-entry p:last-child a {
-  font-size: 1rem;
-}
-
 /* 10. Skills / Character Stats */
 #skills {
   min-height: 100vh;
@@ -806,95 +467,7 @@ section > p > a,
   margin-bottom: 0;
 }
 
-/* 11. Portfolio / Mission Archive */
-#portfolio {
-  min-height: 100vh;
-  box-sizing: border-box;
-  border-top: 0;
-  border-bottom: 0;
-  box-shadow: none;
-}
-
-#portfolio > h2 {
-  color: var(--color-red-primary);
-  text-shadow: 0 0 12px rgb(227 79 93 / 22%);
-}
-
-#portfolio > h3 {
-  color: var(--color-green-soft);
-  font-family: 'Chakra Petch', sans-serif;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-#portfolio .mission-card {
-  margin: 1rem 0;
-  padding: 1.15rem;
-  border: 1px solid var(--color-red-dark);
-  border-left: 3px solid var(--color-red-primary);
-  border-radius: 4px;
-  background: linear-gradient(135deg, rgb(70 19 29 / 58%), var(--color-panel) 48%, var(--color-background-secondary));
-  box-shadow: inset 0 0 20px rgb(227 79 93 / 7%), 0 8px 18px rgb(0 0 0 / 38%);
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-}
-
-#portfolio .mission-card h4 {
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgb(255 77 77 / 34%);
-  color: var(--color-green-soft);
-}
-
-#portfolio .mission-card p:last-child {
-  margin-bottom: 0;
-}
-
-#portfolio .mission-card a {
-  border-color: var(--color-green-primary);
-  background: var(--color-green-primary);
-  color: var(--color-background);
-}
-
-/* 12. Contact / End Credits */
-#contact {
-  min-height: 100vh;
-  box-sizing: border-box;
-  padding-top: 4rem;
-  padding-bottom: 3rem;
-  border-bottom: 0;
-  border-top: 0;
-  background: linear-gradient(180deg, rgb(32 13 19 / 35%), transparent 75%);
-  box-shadow: none;
-  text-align: center;
-}
-
-#contact > p {
-  margin-right: auto;
-  margin-left: auto;
-}
-
-#contact h3 {
-  color: var(--color-green-soft);
-  font-size: 1.35rem;
-}
-
-#contact ul {
-  margin: 1.5rem 0;
-}
-
-#contact li {
-  display: inline-block;
-  margin: 0.35rem;
-}
-
-#contact li a {
-  min-width: 7rem;
-}
-
-.credits-link {
-  border-color: var(--color-green-dark);
-  background: var(--color-green-dark);
-  color: var(--color-green-soft);
-}
+/* 11. Mission Archive styles live in mission-archive.css. */
 
 /* 13. Footer */
 footer {
@@ -936,10 +509,7 @@ a:focus-visible {
   box-shadow: var(--shadow-green);
 }
 
-.play-button:hover,
-#portfolio .mission-card a:hover,
-#contact li a:hover,
-.credits-link:hover {
+.play-button:hover {
   border-color: var(--color-green-primary);
   background: var(--color-green-primary);
   box-shadow: var(--shadow-green);
@@ -1008,81 +578,6 @@ header > h1 {
 }
 
 @media (min-width: 768px) {
-  #about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "heading heading"
-      "photos details"
-      "photos biography"
-      "photos return";
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  #about > h2 {
-    grid-area: heading;
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-  }
-
-  #about > .photo-collage {
-    grid-area: photos;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    align-content: center;
-    margin: 0;
-  }
-
-  #about > .photo-collage img {
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: 250px;
-    margin: 0;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-  }
-
-  #about > dl {
-    grid-area: details;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-  }
-
-  #about > blockquote {
-    grid-area: biography;
-    margin: 0;
-  }
-
-  #about > p {
-    grid-area: return;
-    margin: 0;
-  }
-
-  #what-i-love {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  #what-i-love > h2,
-  #what-i-love > nav,
-  #what-i-love > p {
-    grid-column: 1 / -1;
-  }
-
-  #what-i-love > h2,
-  #what-i-love > nav,
-  #what-i-love > p,
-  #what-i-love .codex-entry {
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-
   #skills {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1104,33 +599,10 @@ header > h1 {
     margin-bottom: 0;
   }
 
-  #portfolio {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  #portfolio > h2,
-  #portfolio > h3,
-  #portfolio > p {
-    grid-column: 1 / -1;
-  }
-
-  #portfolio > h2,
-  #portfolio > h3,
-  #portfolio > p,
-  #portfolio .mission-card {
-    margin-top: 0;
-    margin-bottom: 0;
-  }
 }
 
 @media (min-width: 1024px) {
-  #about,
-  #what-i-love,
-  #skills,
-  #portfolio {
+  #skills {
     gap: 1.5rem;
   }
 
@@ -1449,334 +921,6 @@ body:not(:has(.is-target)) header nav a[href="#home"] {
     grid-row: 8;
     justify-self: center;
     margin: 0;
-  }
-}
-
-/*
-AI-ASSISTED CHANGE — Codex interface
-
-Design intent:
-I wanted "What I Love" to behave like an in-game Codex: category selection on
-the left and one active information panel on the right.
-
-Prompt:
-Update only style.css. At 768px and above, turn #what-i-love into a two-column
-Codex with a vertical category menu on the left and one selected .codex-entry on
-the right. Use CSS .is-target/:has() so only one entry is shown at a time, default
-to Coding when nothing is targeted, preserve the red/black + green HUD styling,
-and keep the mobile layout readable. Do not modify HTML or add JavaScript.
-
-The CSS below implements that Codex interaction.
-*/
-#what-i-love > h2 {
-  margin-bottom: 0.35rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-#what-i-love > nav.codex-navigation {
-  margin: 0;
-}
-
-#what-i-love .codex-navigation ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-}
-
-#what-i-love .codex-navigation li {
-  margin: 0;
-}
-
-#what-i-love .codex-navigation a {
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgb(87 35 45 / 70%);
-  border-radius: 2px;
-  background: linear-gradient(100deg, rgb(70 19 29 / 40%), rgb(22 9 13 / 68%));
-  color: var(--color-green-soft);
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 500;
-  text-align: left;
-  text-shadow: none;
-  box-shadow: none;
-  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, text-shadow 160ms ease;
-}
-
-#what-i-love .codex-navigation a:hover {
-  border-color: rgb(99 230 151 / 50%);
-  background: linear-gradient(100deg, rgb(24 70 43 / 45%), rgb(22 9 13 / 82%));
-  color: var(--color-green-primary);
-  text-shadow: 0 0 7px rgb(99 230 151 / 26%);
-  box-shadow: none;
-  transform: none;
-}
-
-#what-i-love .codex-entry {
-  border-radius: 2px;
-  background:
-    repeating-linear-gradient(0deg, rgb(220 165 175 / 3%) 0, rgb(220 165 175 / 3%) 1px, transparent 1px, transparent 5px),
-    linear-gradient(135deg, rgb(43 16 24 / 88%), rgb(16 7 10 / 94%));
-}
-
-#what-i-love .codex-entry h3 {
-  color: var(--color-green-primary);
-  font-size: 1.75rem;
-}
-
-/*
-AI-ASSISTED CHANGE — Mobile Codex behavior
-
-Design intent:
-The mobile layout was falling back to the old version where every Codex entry
-appeared at once.
-
-Prompt:
-Update only style.css. Below 768px, keep the same CSS-only Codex interaction as
-desktop: show the category selector, display only the selected entry with
-.is-target, default to Coding, keep the navigation compact and horizontally usable,
-and hide redundant "Back to Codex" links. Preserve the desktop Codex unchanged.
-
-The CSS below is the mobile Codex fix.
-*/
-#what-i-love {
-  min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-}
-
-#what-i-love > h2 {
-  grid-column: 1 / -1;
-}
-
-#what-i-love > nav.codex-navigation {
-  grid-column: 1 / -1;
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-}
-
-#what-i-love .codex-navigation ul {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  gap: 0.4rem;
-  width: 100%;
-  margin: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-#what-i-love .codex-navigation ul::-webkit-scrollbar {
-  display: none;
-}
-
-#what-i-love .codex-navigation li {
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-#what-i-love .codex-navigation a {
-  padding: 0.3rem 0.5rem;
-  white-space: nowrap;
-}
-
-#what-i-love .codex-entry {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0.9rem;
-}
-
-#what-i-love .codex-entry:not(.is-target) {
-  display: none;
-}
-
-#what-i-love:not(:has(.codex-entry.is-target)) #love-coding {
-  display: block;
-}
-
-#what-i-love .codex-entry h3 {
-  color: var(--color-green-primary);
-}
-
-#what-i-love .codex-entry > p:has(> a[href="#what-i-love"]) {
-  display: none;
-}
-
-#what-i-love:has(#love-coding.is-target) .codex-navigation a[href="#love-coding"],
-#what-i-love:has(#love-gaming.is-target) .codex-navigation a[href="#love-gaming"],
-#what-i-love:has(#love-anime.is-target) .codex-navigation a[href="#love-anime"],
-#what-i-love:has(#love-manga.is-target) .codex-navigation a[href="#love-manga"],
-#what-i-love:has(#love-music.is-target) .codex-navigation a[href="#love-music"],
-#what-i-love:not(:has(.codex-entry.is-target)) .codex-navigation a[href="#love-coding"] {
-  border-color: rgb(227 79 93 / 72%);
-  border-left: 3px solid var(--color-green-primary);
-  background: linear-gradient(100deg, rgb(70 19 29 / 74%), rgb(22 9 13 / 92%));
-  color: var(--color-green-primary);
-  font-weight: 700;
-  text-shadow: 0 0 8px rgb(99 230 151 / 30%);
-}
-
-/*
-AI-ASSISTED CHANGE — Mobile Codex spacing
-
-Prompt:
-Update only style.css. Keep the mobile Codex interaction unchanged, give the
-selected content panel more vertical breathing room, keep its text aligned to
-the top, and move the "Back to Main Menu" control lower and centered. Preserve
-the desktop layout and do not modify other sections.
-
-The CSS below is the spacing refinement.
-*/
-#what-i-love {
-  display: grid;
-  grid-template-rows: auto auto minmax(220px, 1fr) auto;
-  align-content: stretch;
-}
-
-#what-i-love .codex-entry {
-  min-height: clamp(220px, 36vh, 320px);
-  align-self: stretch;
-  padding: 1rem;
-}
-
-#what-i-love .codex-entry p {
-  line-height: 1.5;
-}
-
-#what-i-love > p {
-  grid-column: 1 / -1;
-  grid-row: 4;
-  justify-self: center;
-  align-self: end;
-  margin: 2rem 0 1rem;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  #what-i-love {
-    grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
-    grid-template-rows: max-content max-content;
-    gap: 2rem 1.5rem;
-    align-items: start;
-    align-content: start;
-  }
-
-  #what-i-love > h2,
-  #what-i-love > p {
-    grid-column: 1 / -1;
-  }
-
-  #what-i-love > h2 {
-    margin-bottom: 0.35rem;
-  }
-
-  #what-i-love > nav.codex-navigation {
-    grid-column: 1;
-    grid-row: 2;
-    margin: 0;
-    text-align: left;
-  }
-
-  #what-i-love .codex-navigation ul {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0.4rem;
-  }
-
-  #what-i-love .codex-navigation li {
-    display: block;
-    width: 100%;
-  }
-
-  #what-i-love .codex-navigation a {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.5rem 0.75rem;
-    border-color: rgb(87 35 45 / 72%);
-    border-left: 2px solid var(--color-red-dark);
-    background: linear-gradient(100deg, rgb(70 19 29 / 35%), rgb(22 9 13 / 72%));
-    color: var(--color-green-soft);
-    font-size: 1rem;
-  }
-
-  #what-i-love .codex-navigation a:hover {
-    border-color: rgb(99 230 151 / 45%);
-    border-left-color: var(--color-green-primary);
-    background: linear-gradient(100deg, rgb(70 19 29 / 64%), rgb(22 9 13 / 88%));
-  }
-
-  #what-i-love .codex-entry {
-    grid-column: 2;
-    grid-row: 2;
-    min-width: 0;
-    min-height: clamp(320px, 48vh, 520px);
-    align-self: start;
-    margin: 0;
-    padding: clamp(1.25rem, 2vw, 1.75rem);
-    border-color: rgb(227 79 93 / 48%);
-    border-radius: 2px;
-    background:
-      repeating-linear-gradient(0deg, rgb(220 165 175 / 3%) 0, rgb(220 165 175 / 3%) 1px, transparent 1px, transparent 5px),
-      linear-gradient(135deg, rgb(43 16 24 / 88%), rgb(16 7 10 / 94%));
-    box-shadow: inset 3px 0 var(--color-red-dark);
-  }
-
-  #what-i-love .codex-entry:not(.is-target) {
-    display: none;
-  }
-
-  #what-i-love:not(:has(.codex-entry.is-target)) #love-coding {
-    display: block;
-  }
-
-  #what-i-love .codex-entry h3 {
-    margin-bottom: 0.75rem;
-    color: var(--color-green-primary);
-    font-size: 1.85rem;
-    text-shadow: 0 0 14px rgb(99 230 151 / 22%);
-  }
-
-  #what-i-love .codex-entry p {
-    margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
-  }
-
-  #what-i-love .codex-entry > p:has(> a[href="#what-i-love"]) {
-    display: none;
-  }
-
-  #what-i-love > p {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-    justify-self: center;
-    margin: 0;
-  }
-
-  #what-i-love:has(#love-coding.is-target) .codex-navigation a[href="#love-coding"],
-  #what-i-love:has(#love-gaming.is-target) .codex-navigation a[href="#love-gaming"],
-  #what-i-love:has(#love-anime.is-target) .codex-navigation a[href="#love-anime"],
-  #what-i-love:has(#love-manga.is-target) .codex-navigation a[href="#love-manga"],
-  #what-i-love:has(#love-music.is-target) .codex-navigation a[href="#love-music"],
-  #what-i-love:not(:has(.codex-entry.is-target)) .codex-navigation a[href="#love-coding"] {
-    border-color: rgb(227 79 93 / 72%);
-    border-left: 3px solid var(--color-green-primary);
-    background: linear-gradient(100deg, rgb(70 19 29 / 74%), rgb(22 9 13 / 92%));
-    color: var(--color-green-primary);
-    font-weight: 700;
-    text-shadow: 0 0 8px rgb(99 230 151 / 30%);
   }
 }
 
@@ -3069,18 +2213,12 @@ html[data-theme="light"] body {
     var(--color-background);
 }
 
-html[data-theme="light"] #home {
-  background: radial-gradient(ellipse at 50% 30%, rgb(164 43 60 / 9%), transparent 65%);
-}
-
 html[data-theme="light"] :is(h1, h2, h3, h4, a, #home > p) {
   text-shadow: none;
 }
 
 html[data-theme="light"] :is(
-  .photo-collage, #about dl, blockquote,
-  .main-menu .menu-option, #what-i-love .codex-entry,
-  #portfolio .mission-card, #contact, footer
+  blockquote, footer
 ) {
   background: var(--color-panel);
   color: var(--color-text);
@@ -3117,10 +2255,7 @@ html[data-theme="light"] a:visited {
 
 html[data-theme="light"] .play-button,
 html[data-theme="light"] .play-button:visited,
-html[data-theme="light"] .play-button:hover,
-html[data-theme="light"] #portfolio .mission-card a:hover,
-html[data-theme="light"] #contact li a:hover,
-html[data-theme="light"] .credits-link:hover {
+html[data-theme="light"] .play-button:hover {
   color: #fffaf5;
 }
 
@@ -3135,33 +2270,21 @@ html[data-theme="light"] ::selection {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-    scroll-snap-type: none;
-  }
-
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+/* The head script resolves both the system default and the visitor's switch. */
+html:not([data-motion="on"]) { scroll-behavior: auto; }
+html:not([data-motion="on"]) :not(.boot-screen, .boot-screen *),
+html:not([data-motion="on"]) :not(.boot-screen, .boot-screen *)::before,
+html:not([data-motion="on"]) :not(.boot-screen, .boot-screen *)::after {
+  animation: none !important;
+  transition: none !important;
 }
-
-/* Cover the Codex's selected states and solid project buttons in light mode. */
-html[data-theme="light"] #what-i-love .codex-navigation a {
-  background: var(--color-background-secondary) !important;
-  color: var(--color-green-primary);
-  text-shadow: none;
+html[data-motion="off"] a:hover,
+html[data-motion="off"] #home .play-arrow,
+html[data-motion="off"] #welcome .main-menu .menu-option,
+html[data-motion="off"] #what-i-love .codex-carousel-image:hover {
+  transform: none;
 }
-
-html[data-theme="light"] #what-i-love .codex-navigation a:hover {
-  background: var(--color-green-dark) !important;
-}
-
-html[data-theme="light"] #portfolio .mission-card a,
-html[data-theme="light"] #portfolio .mission-card a:visited {
-  color: #fffaf5;
-}
+html[data-motion="off"] #about .dossier-scan { display: none; }
 
 /* Game-screen shutters: fixed layers never alter section layout. */
 .screen-transition {
@@ -3319,702 +2442,6 @@ body:has(.stat-category.is-target) .section-rail { visibility: hidden; }
   main > section { padding-right: max(2rem, 5vw); }
 }
 
-/* Cyberpunk character dossier. Scoped to replace the original collage layout. */
-#about.character-profile {
-  display: block;
-  padding-top: 4.5rem;
-  padding-bottom: 2rem;
-}
-#about .dossier-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 0.6rem;
-  font: 600 0.7rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.15em;
-  color: var(--color-muted);
-}
-#about .dossier-status { color: var(--color-green-primary); }
-#about > h2 {
-  margin: 0.8rem 0 1.3rem;
-  border: 0;
-  padding: 0;
-  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
-  text-transform: uppercase;
-}
-#about .dossier-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  max-width: 1150px;
-  margin: auto;
-  align-items: center;
-}
-#about .dossier-visual { min-width: 0; }
-#about .dossier-portrait {
-  position: relative;
-  height: clamp(240px, 43vh, 460px);
-  overflow: hidden;
-  border: 1px solid var(--color-red-primary);
-  border-top: 3px solid var(--color-red-primary);
-  background: var(--color-panel);
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-}
-#about #profile-portrait {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  filter: saturate(0.8);
-}
-#about #profile-portrait:hover { opacity: 1; }
-#about .portrait-id {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  padding: 0.35rem 0.8rem;
-  background: #090507;
-  color: #63e697;
-  font: 500 0.65rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.1em;
-}
-#about .dossier-scan {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 16%;
-  pointer-events: none;
-  transform: translateY(-100%);
-  background: linear-gradient(transparent, rgb(99 230 151 / 12%));
-  border-bottom: 1px solid rgb(99 230 151 / 45%);
-}
-#about .portrait-selector { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
-#about .portrait-selector button {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 65px;
-  padding: 3px;
-  border: 1px solid var(--color-border);
-  background: var(--color-background-secondary);
-  cursor: pointer;
-}
-#about .portrait-selector img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-#about .portrait-selector span {
-  position: absolute; right: 3px; bottom: 2px;
-  background: #090507; color: #f4eeef;
-  padding: 0 0.3rem; font: 500 0.65rem 'Chakra Petch', sans-serif;
-}
-#about .portrait-selector button[aria-pressed="true"],
-#about .portrait-selector button:hover { border-color: var(--color-green-primary); box-shadow: var(--shadow-green); }
-#about .portrait-selector button[aria-pressed="true"] img { opacity: 1; }
-#about .portrait-selector button:focus-visible { outline: 2px solid var(--color-green-primary); outline-offset: 3px; }
-#about .dossier-eyebrow {
-  margin: 0 0 0.7rem;
-  color: var(--color-green-primary);
-  font: 600 0.75rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.12em;
-}
-#about .dossier-eyebrow span { color: var(--color-muted); }
-#about .dossier-name {
-  margin: 0 0 1.2rem;
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-#about .dossier-name span { color: var(--color-green-primary); }
-#about .dossier-facts { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
-#about .dossier-facts > div { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; border-bottom: 1px solid var(--color-border); padding: 0.4rem 0; }
-#about .dossier-facts dt { margin: 0; font-size: 0.7rem; color: var(--color-muted); align-self: center; }
-#about .dossier-facts dd { margin: 0; padding: 0; border: 0; color: var(--color-text); font-size: 1rem; }
-#about .dossier-interests { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
-#about .dossier-interests span { padding: 0.2rem 0.6rem; border: 1px solid var(--color-border); color: var(--color-green-soft); font: 500 0.65rem 'Chakra Petch', sans-serif; letter-spacing: 0.12em; }
-#about .dossier-quote { margin: 0; background: var(--color-panel); font-size: 0.95rem; }
-#about .dossier-signoff { margin: 0.8rem 0 0; font: 500 0.6rem 'Chakra Petch', sans-serif; color: var(--color-muted); letter-spacing: 0.16em; }
-#about .dossier-signoff span { float: right; color: var(--color-red-primary); }
-#about > .dossier-return { margin: 1.5rem auto 0; text-align: center; }
-@media (max-width: 767px) {
-  #about .dossier-grid { grid-template-columns: 1fr; gap: 1.3rem; }
-  #about .dossier-portrait { height: 230px; }
-  #about .portrait-selector button { height: 48px; }
-  #about .dossier-name { font-size: 2.6rem; }
-  #about .dossier-topline { font-size: 0.6rem; letter-spacing: 0.06em; }
-}
-
-/* The stage stays steady while the inner frame follows the photo's proportions. */
-#about .portrait-stage {
-  --portrait-height: clamp(240px, 43vh, 460px);
-  height: calc(var(--portrait-height) + 36px);
-  display: grid;
-  place-items: center;
-  min-width: 0;
-}
-#about .dossier-portrait {
-  width: fit-content;
-  max-width: 100%;
-  height: auto;
-  box-sizing: border-box;
-  padding: 8px 8px 0;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-}
-#about #profile-portrait {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: var(--portrait-height);
-  margin: auto;
-  object-fit: contain;
-}
-#about .portrait-id {
-  position: static;
-  display: block;
-  padding: 5px 2px;
-  background: transparent;
-  color: var(--color-green-primary);
-  text-align: right;
-  font-size: 0.6rem;
-}
-#about .portrait-selector img { object-fit: contain; }
-@media (max-width: 767px) {
-  #about .portrait-stage { --portrait-height: 230px; }
-}
-
-/* Cyberpunk title screen: typography first, restrained HUD and perspective floor. */
-#home {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 100svh;
-  padding: 7rem 2.5rem 7rem;
-  background:
-    radial-gradient(ellipse at 50% 38%, rgb(227 79 93 / 12%), transparent 62%),
-    var(--color-background);
-}
-#home .home-title-card {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 850px);
-  text-align: center;
-  padding: 1rem 0;
-}
-#home .home-title-card::before,
-#home .home-title-card::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  width: 18px;
-  height: 90px;
-  border-top: 1px solid var(--color-red-primary);
-  border-bottom: 1px solid var(--color-red-primary);
-  opacity: 0.65;
-  pointer-events: none;
-}
-#home .home-title-card::before { left: 0; border-left: 2px solid var(--color-red-primary); }
-#home .home-title-card::after { right: 0; border-right: 2px solid var(--color-red-primary); }
-#home .home-kicker {
-  margin: 0 auto 1.2rem;
-  color: var(--color-muted);
-  font: 500 0.75rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.4em;
-}
-#home #home-heading {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  text-shadow: none;
-  line-height: 0.88;
-}
-#home .home-firstname,
-#home .home-lastname { display: block; font-size: clamp(3.7rem, 9.5vw, 8.5rem); letter-spacing: -0.055em; }
-#home .home-firstname { color: var(--color-text); }
-#home .home-lastname {
-  color: var(--color-green-primary);
-  text-shadow: 0 0 35px rgb(99 230 151 / 12%);
-  margin-top: 0.12em;
-}
-#home .home-edition {
-  display: inline-block;
-  margin-top: 1.8rem;
-  padding: 0.4rem 1rem;
-  border-top: 1px solid var(--color-red-primary);
-  border-bottom: 1px solid var(--color-red-primary);
-  color: var(--color-red-primary);
-  font-size: 0.75rem;
-  letter-spacing: 0.38em;
-  line-height: 1.4;
-}
-#home .home-description { margin: 1.2rem auto 1.5rem; font-size: 1.1rem; }
-#home .home-launch { display: grid; justify-items: center; gap: 0.65rem; }
-#home .terminal-prompt { min-height: 1.6em; margin: 0; font: 500 0.85rem 'Chakra Petch', sans-serif; color: var(--color-muted); }
-#home .play-button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  width: min(270px, 100%);
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 0.9rem 1.3rem;
-  font-size: 1.25rem;
-  letter-spacing: 0.14em;
-  box-shadow: 0 0 30px rgb(99 230 151 / 13%);
-}
-#home .play-icon { font-size: 0.8rem; }
-#home .play-arrow { font-size: 1.3rem; transition: transform 160ms ease; }
-#home .play-button:hover .play-arrow { transform: translate(2px, -2px); }
-#home .home-hud {
-  position: absolute;
-  left: clamp(1.5rem, 5vw, 5rem);
-  right: clamp(2rem, 5vw, 5rem);
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  text-align: left;
-  color: var(--color-muted);
-  font: 500 0.65rem/1.8 'Chakra Petch', sans-serif;
-  letter-spacing: 0.13em;
-  z-index: 2;
-}
-#home .home-hud--top { top: 5.5rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--color-border); }
-#home .home-hud--top > span:last-child { color: var(--color-green-primary); }
-#home .home-hud i { display: inline-block; width: 5px; height: 5px; background: currentColor; margin-right: 0.5rem; }
-#home .home-hud--bottom { bottom: 2rem; align-items: end; }
-#home .home-hud strong { color: var(--color-text); font-weight: 500; }
-#home .home-navigation-hint { text-align: right; }
-#home .home-grid {
-  position: absolute;
-  z-index: -1;
-  left: -50%;
-  bottom: -20%;
-  width: 200%;
-  height: 60%;
-  pointer-events: none;
-  background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 70px 50px;
-  transform: perspective(350px) rotateX(55deg);
-  opacity: 0.22;
-  mask-image: linear-gradient(transparent, #000 60%, transparent);
-}
-html[data-theme="light"] #home { background: radial-gradient(ellipse at 50% 38%, rgb(164 43 60 / 8%), transparent 62%), var(--color-background); }
-@media (max-width: 600px) {
-  #home { padding: 7rem 2rem 8rem; }
-  #home .home-hud { font-size: 0.55rem; letter-spacing: 0.04em; }
-  #home .home-kicker { font-size: 0.65rem; letter-spacing: 0.25em; }
-  #home .home-title-card::before, #home .home-title-card::after { display: none; }
-  #home .home-description { font-size: 0.95rem; }
-  #home .home-hud--bottom { flex-direction: column; align-items: start; gap: 0.7rem; }
-  #home .home-navigation-hint { text-align: left; }
-}
-@media (min-width: 768px) and (max-height: 760px) {
-  #home .home-firstname, #home .home-lastname { font-size: clamp(3.7rem, 11vh, 6rem); }
-  #home .home-edition { margin-top: 1rem; }
-  #home .home-description { margin: 0.8rem auto; }
-}
-
-/* Welcome / cyberpunk navigation terminal */
-#welcome {
-  display: block;
-  text-align: left;
-  padding: 4.8rem clamp(2rem, 5vw, 5rem) 2.5rem;
-}
-#welcome .welcome-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 0.6rem;
-  color: var(--color-muted);
-  font: 500 0.65rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.15em;
-}
-#welcome .welcome-topline span:last-child { color: var(--color-green-primary); }
-#welcome .welcome-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  max-width: 1250px;
-  margin: clamp(2rem, 5vh, 4rem) auto 0;
-  align-items: center;
-}
-#welcome .welcome-eyebrow {
-  font: 600 0.7rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.16em;
-  color: var(--color-green-primary);
-  margin: 0 0 1.2rem;
-}
-#welcome .welcome-eyebrow span { color: var(--color-muted); }
-#welcome #welcome-heading {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  color: var(--color-text);
-  font-size: clamp(2.1rem, 4.5vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-#welcome #welcome-heading span { color: var(--color-green-primary); }
-#welcome .welcome-copy { font-size: 1.1rem; margin: 1.5rem 0; line-height: 1.8; }
-#welcome .welcome-emblem {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 2rem 0;
-  border-left: 2px solid var(--color-red-primary);
-  padding-left: 1rem;
-}
-#welcome .welcome-emblem > span {
-  font: 700 2rem 'Chakra Petch', sans-serif;
-  color: var(--color-red-primary);
-}
-#welcome .welcome-emblem small { color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.13em; }
-#welcome .welcome-return { margin: 1rem 0 0; }
-#welcome .welcome-return a {
-  color: var(--color-muted);
-  background: transparent;
-  border: 0;
-  padding: 0.5rem 0;
-  box-shadow: none;
-  font: 500 0.8rem 'Chakra Petch', sans-serif;
-}
-#welcome .welcome-return a:hover { color: var(--color-green-primary); }
-#welcome .menu-directory {
-  display: flex; justify-content: space-between;
-  margin: 0 0 0.7rem;
-  color: var(--color-muted);
-  font: 500 0.6rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.15em;
-}
-#welcome .main-menu ul { max-width: none; margin: 0; padding: 0; }
-#welcome .main-menu li { display: block; margin: 0 0 0.6rem; }
-#welcome .main-menu .menu-option {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) 1.2rem;
-  align-items: center;
-  gap: 1rem;
-  max-width: none;
-  margin: 0;
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-red-primary);
-  border-radius: 0;
-  background: var(--color-panel);
-  clip-path: none;
-  box-shadow: none;
-  text-transform: none;
-  text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-#welcome .menu-number { color: var(--color-red-primary); font-size: 0.8rem; letter-spacing: 0.12em; }
-#welcome .menu-text { display: grid; gap: 0.3rem; }
-#welcome .menu-text strong { color: var(--color-text); font-size: clamp(1rem, 1.6vw, 1.3rem); font-weight: 600; }
-#welcome .menu-text > span { color: var(--color-muted); font: 400 0.95rem/1.3 'Rajdhani', sans-serif; }
-#welcome .menu-chevron { color: var(--color-muted); font-size: 1.2rem; }
-#welcome .main-menu .menu-option:is(:hover, :focus-visible) {
-  transform: translateX(5px);
-  background: var(--color-background-secondary);
-  border-color: var(--color-green-primary);
-  box-shadow: inset 3px 0 var(--color-green-primary);
-}
-#welcome .menu-option:is(:hover, :focus-visible) :is(.menu-number, .menu-chevron, strong) { color: var(--color-green-primary); }
-#welcome .menu-footer { margin: 1rem 0 0; color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.13em; text-align: right; }
-@media (max-width: 767px) {
-  #welcome .welcome-layout { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; }
-  #welcome .welcome-emblem { display: none; }
-  #welcome .welcome-copy { margin: 1rem 0; font-size: 1rem; }
-  #welcome .welcome-topline { font-size: 0.55rem; letter-spacing: 0.04em; }
-  #welcome .main-menu .menu-option { padding: 0.8rem; gap: 0.6rem; grid-template-columns: 1.5rem minmax(0, 1fr) 1rem; }
-  #welcome .menu-text > span { font-size: 0.85rem; }
-}
-
-/* Codex: a quiet game archive, with an index and an illuminated record. */
-#what-i-love {
-  display: grid;
-  grid-template-columns: minmax(190px, 0.65fr) minmax(0, 1.7fr);
-  grid-template-rows: auto 1fr auto;
-  gap: 1.5rem 3rem;
-  padding: 4.8rem clamp(2rem, 6vw, 7rem) 2rem;
-  align-content: start;
-  align-items: stretch;
-}
-#what-i-love > h2 {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 1.1rem;
-  margin: 0;
-  color: var(--color-text);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  letter-spacing: -0.03em;
-  text-shadow: none;
-}
-#what-i-love .archive-eyebrow {
-  display: block;
-  margin-bottom: 0.6rem;
-  color: var(--color-muted);
-  font: 500 0.65rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.18em;
-}
-#what-i-love > nav.codex-navigation {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
-  margin: 0;
-}
-#what-i-love .codex-navigation::before {
-  content: "INDEX / 05 RECORDS";
-  display: block;
-  margin: 0 0 1rem;
-  color: var(--color-muted);
-  font: 500 0.65rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.13em;
-}
-#what-i-love .codex-navigation ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0;
-  overflow: visible;
-}
-#what-i-love .codex-navigation li { width: 100%; margin: 0; }
-#what-i-love .codex-navigation a {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr 1rem;
-  gap: 0.6rem;
-  align-items: center;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.9rem 0.6rem;
-  border: 0 !important;
-  border-bottom: 1px solid var(--color-border) !important;
-  background: transparent !important;
-  color: var(--color-muted) !important;
-  font-size: 0.95rem;
-  font-weight: 500 !important;
-  text-transform: none;
-  text-shadow: none !important;
-  box-shadow: none;
-  clip-path: none;
-  text-align: left;
-}
-#what-i-love .codex-navigation a:is([aria-current], :hover, :focus-visible) {
-  color: var(--color-green-primary) !important;
-  background: var(--color-background-secondary) !important;
-  border-bottom-color: var(--color-green-primary) !important;
-  transform: none;
-}
-#what-i-love .archive-index { font-size: 0.65rem; color: var(--color-red-primary); }
-#what-i-love .archive-pointer { opacity: 0; }
-#what-i-love .codex-navigation a:is([aria-current], :hover, :focus-visible) .archive-pointer { opacity: 1; }
-#what-i-love .codex-entry {
-  position: relative;
-  grid-column: 2;
-  grid-row: 2;
-  align-self: stretch;
-  min-height: 390px;
-  height: auto;
-  margin: 0;
-  padding: 1.4rem clamp(1.2rem, 4vw, 4rem) 3rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-  background: var(--color-panel) !important;
-  box-shadow: inset 0 0 0 6px var(--color-background), inset 0 0 0 7px var(--color-border);
-  text-align: center;
-}
-#what-i-love .codex-entry::after {
-  content: "—  END OF ENTRY  —";
-  display: block;
-  margin-top: 2rem;
-  color: var(--color-muted);
-  font: 500 0.6rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.16em;
-}
-#what-i-love .archive-entry-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--color-muted);
-  font: 500 0.6rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.1em;
-}
-#what-i-love .archive-sigil {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  margin: 2rem auto 1.2rem;
-  color: var(--color-green-primary);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  font: 400 2rem 'Chakra Petch', sans-serif;
-  box-shadow: 0 0 0 6px var(--color-panel), 0 0 0 7px var(--color-border);
-}
-#what-i-love .codex-entry .archive-category {
-  color: var(--color-red-primary);
-  font: 500 0.6rem 'Chakra Petch', sans-serif;
-  letter-spacing: 0.2em;
-  margin: 0 auto 0.6rem;
-}
-#what-i-love .codex-entry h3 {
-  margin: 0 0 1.2rem;
-  color: var(--color-text);
-  text-shadow: none;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-}
-#what-i-love .codex-entry > p:not(.archive-category) {
-  max-width: 45ch;
-  margin: 0 auto;
-  color: var(--color-muted);
-  font-size: 1.15rem;
-  line-height: 1.8;
-}
-#what-i-love > p {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  justify-self: start;
-  align-self: start;
-  margin: 0;
-}
-@media (max-width: 767px) {
-  #what-i-love { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; gap: 1.2rem; }
-  #what-i-love > nav.codex-navigation { grid-column: 1; grid-row: 2; }
-  #what-i-love .codex-navigation ul { flex-direction: row; overflow-x: auto; gap: 0.6rem; padding-bottom: 0.4rem; }
-  #what-i-love .codex-navigation li { width: auto; flex: 0 0 auto; }
-  #what-i-love .codex-navigation a { grid-template-columns: 1rem 1fr; padding: 0.6rem; white-space: nowrap; font-size: 0.8rem; }
-  #what-i-love .archive-pointer { display: none; }
-  #what-i-love .codex-entry { grid-column: 1; grid-row: 3; min-height: 350px; }
-  #what-i-love > p { grid-row: 4; }
-  #what-i-love .archive-entry-meta { font-size: 0.5rem; }
-}
-
-/* Mission Archive: project records with schematic covers, not game screenshots. */
-#portfolio { display: block; padding: 4.8rem clamp(2rem, 5vw, 5rem) 2rem; }
-#portfolio .mission-topline {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding-bottom: 0.6rem; border-bottom: 1px solid var(--color-border);
-  font: 500 0.65rem 'Chakra Petch', sans-serif; letter-spacing: 0.14em;
-  color: var(--color-muted);
-}
-#portfolio .mission-topline span:last-child { color: var(--color-green-primary); }
-#portfolio .mission-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; }
-#portfolio #portfolio-heading { margin: 0; padding: 0; border: 0; color: var(--color-text); font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.03em; }
-#portfolio .mission-heading p { margin: 0; font-size: 0.9rem; text-align: right; line-height: 1.5; }
-#portfolio .mission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 1350px; margin: auto; }
-#portfolio .mission-card {
-  display: flex; flex-direction: column; min-width: 0;
-  margin: 0; padding: 0; border: 1px solid var(--color-border);
-  border-top: 2px solid var(--color-red-primary); border-radius: 0;
-  background: var(--color-panel); box-shadow: none; clip-path: none;
-}
-#portfolio .mission-record {
-  display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.2rem;
-  color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.13em;
-}
-#portfolio .mission-record span:first-child { color: var(--color-red-primary); }
-#portfolio .mission-visual { padding: 0.7rem 1.2rem; border-block: 1px solid var(--color-border); background: var(--color-background); }
-#portfolio .mission-visual svg { display: block; width: 100%; height: clamp(70px, 11vh, 115px); overflow: visible; fill: var(--color-green-primary); }
-#portfolio .mission-gridline { stroke: var(--color-border); stroke-width: 0.6; fill: none; opacity: 0.5; }
-#portfolio .mission-signal { stroke: var(--color-green-primary); stroke-width: 2; fill: none; }
-#portfolio .mission-route { stroke: var(--color-red-primary); stroke-width: 1; stroke-dasharray: 4 5; fill: none; }
-#portfolio .mission-visual > span { display: block; margin-top: 0.4rem; font: 500 0.55rem 'Chakra Petch', sans-serif; color: var(--color-muted); letter-spacing: 0.13em; }
-#portfolio .mission-body { display: flex; flex-direction: column; flex: 1; padding: 1.2rem; }
-#portfolio .mission-body h3 { margin: 0 0 0.6rem; color: var(--color-text); font-size: clamp(1.25rem, 2vw, 1.7rem); }
-#portfolio .mission-body p { font-size: 1rem; line-height: 1.55; margin: 0 0 0.8rem; }
-#portfolio .mission-body .mission-summary { color: var(--color-green-soft); font-size: 1.05rem; }
-#portfolio .mission-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: auto 0 1rem; }
-#portfolio .mission-tags li { margin: 0; padding: 0.25rem 0.45rem; border: 1px solid var(--color-border); color: var(--color-muted); font: 500 0.55rem 'Chakra Petch', sans-serif; letter-spacing: 0.08em; }
-#portfolio .mission-card a.mission-action {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.7rem 0.9rem; border-radius: 0; background: var(--color-background-secondary);
-  color: var(--color-green-primary); border: 1px solid var(--color-green-primary);
-  box-shadow: none; font: 600 0.85rem 'Chakra Petch', sans-serif;
-}
-#portfolio .mission-card a.mission-action:hover { background: var(--color-green-primary); color: var(--color-background); transform: none; }
-html[data-theme="light"] #portfolio .mission-card a.mission-action:visited { color: var(--color-green-primary); }
-html[data-theme="light"] #portfolio .mission-card a.mission-action:hover { color: #fffaf5; }
-#portfolio .mission-return { margin: 1.5rem 0 0; }
-@media (max-width: 767px) {
-  #portfolio .mission-grid { grid-template-columns: 1fr; }
-  #portfolio .mission-heading { display: block; }
-  #portfolio .mission-heading p { text-align: left; margin-top: 0.6rem; }
-  #portfolio .mission-topline { font-size: 0.55rem; letter-spacing: 0.04em; }
-}
-
-/* End credits / communications directory */
-#contact {
-  display: block;
-  padding: 4.8rem clamp(2rem, 5vw, 5rem) 2rem;
-  text-align: left;
-  background: radial-gradient(ellipse at 85% 55%, rgb(99 230 151 / 4%), transparent 55%);
-}
-#contact .contact-topline {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding-bottom: 0.6rem; border-bottom: 1px solid var(--color-border);
-  color: var(--color-muted); font: 500 0.65rem 'Chakra Petch', sans-serif; letter-spacing: 0.14em;
-}
-#contact .contact-topline span:last-child { color: var(--color-red-primary); }
-#contact .contact-layout {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 6rem); align-items: center;
-  max-width: 1250px; margin: clamp(2rem, 7vh, 5rem) auto;
-}
-#contact .contact-eyebrow { margin: 0 0 1rem; color: var(--color-green-primary); font: 600 0.7rem 'Chakra Petch', sans-serif; letter-spacing: 0.15em; }
-#contact #contact-heading {
-  margin: 0; padding: 0; border: 0; color: var(--color-text);
-  font-size: clamp(2rem, 4.6vw, 4.6rem); line-height: 1; letter-spacing: -0.04em;
-}
-#contact #contact-heading span { color: var(--color-green-primary); }
-#contact .contact-copy { margin: 1.5rem 0 2rem; color: var(--color-muted); font-size: 1.1rem; line-height: 1.8; }
-#contact .contact-signature { display: flex; align-items: center; gap: 1rem; padding-top: 1.3rem; border-top: 1px solid var(--color-border); }
-#contact .contact-monogram {
-  display: grid; place-items: center; width: 60px; height: 60px; flex: 0 0 auto;
-  border: 1px solid var(--color-red-primary); color: var(--color-red-primary);
-  font: 700 1.4rem 'Chakra Petch', sans-serif;
-}
-#contact .contact-signature h3 { margin: 0 0 0.25rem; font-size: 1rem; color: var(--color-text); }
-#contact .contact-signature p { margin: 0; font-size: 0.85rem; line-height: 1.5; }
-#contact .contact-terminal { min-width: 0; border: 1px solid var(--color-border); background: var(--color-panel); box-shadow: var(--shadow-panel); }
-#contact .contact-terminal-bar {
-  display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem;
-  background: var(--color-background-secondary); border-bottom: 1px solid var(--color-border);
-  color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.12em;
-}
-#contact .contact-terminal-bar i { display: inline-block; width: 5px; height: 5px; background: var(--color-green-primary); margin-right: 0.5rem; }
-#contact .contact-terminal-prompt { margin: 1.2rem 1.2rem 0.9rem; color: var(--color-green-primary); font: 500 0.75rem monospace; }
-#contact .contact-email,
-#contact .contact-channels a {
-  display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem;
-  min-width: 0; min-height: 0; box-sizing: border-box;
-  padding: 1rem; border: 1px solid var(--color-border); border-radius: 0;
-  background: var(--color-background); color: var(--color-text);
-  text-decoration: none; box-shadow: none;
-}
-#contact .contact-email { margin: 0 1.2rem; border-left: 3px solid var(--color-green-primary); }
-#contact .contact-channel-label { color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.13em; }
-#contact .contact-email strong { color: var(--color-green-primary); font: 600 clamp(1rem, 2vw, 1.5rem) 'Chakra Petch', sans-serif; overflow-wrap: anywhere; }
-#contact .contact-channel-note { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color-muted); font-size: 0.85rem; font-weight: 400; }
-#contact .contact-channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; padding: 0; margin: 0.7rem 1.2rem 0; list-style: none; }
-#contact .contact-channels li { display: block; min-width: 0; margin: 0; }
-#contact .contact-channels a { height: 100%; }
-#contact .contact-channels strong { font: 600 0.95rem 'Chakra Petch', sans-serif; color: var(--color-text); overflow-wrap: anywhere; }
-#contact :is(.contact-email, .contact-channels a):hover { border-color: var(--color-green-primary); background: var(--color-background-secondary); transform: none; }
-#contact :is(.contact-email, .contact-channels a):focus-visible { outline: 2px solid var(--color-green-primary); outline-offset: 3px; }
-#contact .contact-terminal-end { margin: 1.2rem; color: var(--color-muted); font: 500 0.6rem 'Chakra Petch', sans-serif; letter-spacing: 0.12em; }
-#contact .contact-terminal-end span { color: var(--color-green-primary); }
-#contact .contact-outro { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--color-border); }
-#contact .contact-outro p { margin: 0; color: var(--color-text); font: 600 0.9rem 'Chakra Petch', sans-serif; }
-#contact .contact-outro p span { display: block; margin-top: 0.4rem; color: var(--color-muted); font-size: 0.7rem; font-weight: 400; }
-#contact .contact-outro .credits-link { display: inline-block; padding: 0.6rem 0.8rem; border: 1px solid var(--color-border); background: var(--color-background-secondary); color: var(--color-green-soft); text-decoration: none; font: 500 0.8rem 'Chakra Petch', sans-serif; }
-#contact .contact-outro .credits-link:hover { border-color: var(--color-green-primary); color: var(--color-green-primary); }
-@media (max-width: 767px) {
-  #contact .contact-layout { grid-template-columns: 1fr; margin: 2rem auto; gap: 1.5rem; }
-  #contact .contact-topline { font-size: 0.55rem; letter-spacing: 0.04em; }
-  #contact .contact-copy { margin: 1rem 0; font-size: 1rem; }
-  #contact .contact-outro { flex-direction: column; align-items: start; }
-}
-@media (max-width: 380px) { #contact .contact-channels { grid-template-columns: 1fr; } }
-
 /* Full-screen menus: compact display control, no top navigation. */
 body > header.utility-controls {
   position: fixed;
@@ -4041,56 +2468,7 @@ main > section {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
 }
-#home, #welcome, #about.character-profile, #portfolio, #contact, #what-i-love, #skills {
-  padding: clamp(2.8rem, 6vh, 4rem) clamp(2rem, 5vw, 5rem) clamp(1rem, 3vh, 2rem);
-}
-#home { justify-content: center; }
-#home .home-hud--top { top: 1.5rem; right: 10rem; }
-#home .home-hud--bottom { bottom: 1.4rem; }
-#welcome, #about.character-profile, #portfolio, #contact {
-  display: flex; flex-direction: column; justify-content: center; gap: 0;
-}
-#welcome .welcome-layout { margin: auto; width: 100%; flex: 0 1 auto; }
-#welcome .welcome-topline, #about .dossier-topline, #portfolio .mission-topline, #contact .contact-topline { margin-bottom: 1rem; flex-shrink: 0; }
-#about > h2 { margin: 0 0 1rem; }
-#about .dossier-grid { width: 100%; margin: auto; }
-#about .portrait-stage { --portrait-height: clamp(200px, 38vh, 400px); }
-#about .dossier-return { flex-shrink: 0; margin-top: 1rem; }
-#contact .contact-layout { margin: auto; width: 100%; }
-#contact .contact-outro { margin-top: 1rem; flex-shrink: 0; }
-#portfolio .mission-heading { margin: 0 0 1rem; }
-#portfolio .mission-grid { width: 100%; margin: auto; }
-#portfolio .mission-body { padding: 0.9rem; }
-#portfolio .mission-body p { font-size: 0.95rem; margin-bottom: 0.6rem; }
-#portfolio .mission-visual svg { height: clamp(55px, 9vh, 100px); }
-#portfolio .mission-return { flex-shrink: 0; margin-top: 0.8rem; }
-#what-i-love {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 1rem 2rem;
-}
-#what-i-love .codex-entry { min-height: 0; padding-top: 1.1rem; padding-bottom: 1.3rem; overflow-y: auto; }
-#what-i-love .archive-sigil { width: 60px; height: 60px; margin: clamp(0.8rem, 3vh, 2rem) auto 1rem; }
-#what-i-love .codex-entry::after { margin-top: 1.3rem; }
-#what-i-love > p { margin: 0; align-self: end; }
-#skills { grid-template-rows: auto 0.5rem repeat(3, minmax(80px, 1fr)) auto; align-content: stretch; }
-#skills > p { margin: 0.8rem 0 0; align-self: end; }
 body > footer { display: none; }
-@media (min-width: 1024px) {
-  #skills { grid-template-rows: auto minmax(0.5rem, 0.3fr) repeat(3, minmax(90px, 1fr)) auto; }
-}
-@media (max-width: 767px), (max-height: 620px) {
-  #welcome, #about.character-profile, #portfolio, #contact { justify-content: flex-start; }
-  #welcome .welcome-layout, #about .dossier-grid, #portfolio .mission-grid, #contact .contact-layout { margin: 0; }
-}
-@media (max-width: 767px) {
-  #what-i-love { grid-template-rows: auto auto minmax(0, 1fr) auto; }
-  #what-i-love .codex-entry { min-height: 0; }
-  #what-i-love .archive-sigil { width: 44px; height: 44px; margin: 0.7rem auto; font-size: 1.4rem; }
-  #what-i-love .codex-entry h3 { font-size: 1.6rem; margin-bottom: 0.7rem; }
-  #what-i-love .codex-entry > p:not(.archive-category) { font-size: 1rem; line-height: 1.5; }
-  #about .portrait-stage { --portrait-height: 210px; }
-}
-
 /* Section headings receive focus for navigation announcements, without a box.
    Interactive links and buttons retain their keyboard focus indicators. */
 main > section h2[tabindex="-1"]:focus,
@@ -4098,11 +2476,104 @@ main > section h2[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
-/* Text-only mission records: content begins at the top, actions stay at the foot. */
-#portfolio .mission-grid { min-height: clamp(330px, 55svh, 500px); }
-#portfolio .mission-body { padding-top: 1.2rem; }
-#portfolio .mission-body .mission-tags { margin-top: auto; padding-top: 1rem; }
-@media (max-width: 767px) {
-  #portfolio .mission-grid { min-height: 0; }
-  #portfolio .mission-card { min-height: 330px; }
+/* Expandable settings: native controls keep keyboard and screen-reader behavior. */
+.utility-controls .settings-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-background-secondary);
+  color: var(--color-green-primary);
+  cursor: pointer;
 }
+.utility-controls .settings-toggle:hover,
+.utility-controls .settings-toggle[aria-expanded="true"] {
+  border-color: var(--color-green-primary);
+  background: var(--color-green-dark);
+}
+.utility-controls .settings-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 3.25rem));
+  max-height: calc(100svh - 80px);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: var(--shadow-panel);
+  text-align: left;
+}
+.utility-controls .settings-panel h2 {
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font: 600 1rem 'Chakra Petch', sans-serif;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+.utility-controls .settings-group {
+  margin: 0.7rem 0 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font: 600 0.75rem 'Chakra Petch', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-green-primary);
+}
+.utility-controls .settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 44px;
+  font: 500 1rem 'Chakra Petch', sans-serif;
+  cursor: pointer;
+}
+.utility-controls .settings-row input {
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-green-primary);
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  .utility-controls .settings-row input {
+    appearance: none;
+    display: grid;
+    align-items: center;
+    padding: 3px;
+    border-radius: 1rem;
+    border: 1px solid var(--color-muted);
+    background: var(--color-background);
+    color: var(--color-muted);
+  }
+  .utility-controls .settings-row input::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .utility-controls .settings-row input:checked {
+    border-color: var(--color-green-primary);
+    background: var(--color-green-primary);
+    color: var(--color-background);
+  }
+  .utility-controls .settings-row input:checked::before { justify-self: end; }
+}
+.utility-controls :is(.settings-toggle, .settings-row input):focus-visible {
+  outline: 3px solid var(--color-green-primary);
+  outline-offset: 3px;
+}
+.utility-controls :is(.settings-toggle, .settings-panel)[hidden] { display: none; }

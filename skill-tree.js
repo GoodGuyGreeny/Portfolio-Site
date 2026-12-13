@@ -15,6 +15,52 @@
   const layer = section.querySelector('.atlas-nodes');
   const edges = section.querySelector('.atlas-edges');
   const colors = ['#ed8e83', '#86c9ee', '#9fe2b2', '#c4aedf', '#abbbe0', '#cfb99f'];
+  const branches = nodes.filter(node => node.kind === 'branch');
+  let focusedBranch = null;
+  const legend = section.querySelector('.atlas-legend');
+  const legendOptions = legend.querySelector('.atlas-legend-options');
+  const legendButtons = new Map();
+  legend.open = window.matchMedia('(min-width: 801px)').matches;
+  function matchesBranch(node) {
+    return focusedBranch === null || node.branch === focusedBranch ||
+      (node.kind === 'project' && node.parents.some(id => byId.get(id).branch === focusedBranch));
+  }
+  function updateBranchFocus() {
+    layer.querySelectorAll('.atlas-node').forEach(button => {
+      button.classList.toggle('is-muted', !matchesBranch(byId.get(button.dataset.id)));
+    });
+    edges.querySelectorAll('.atlas-edge').forEach(path => {
+      const child = byId.get(path.dataset.child);
+      const parent = byId.get(path.dataset.parent);
+      const highlighted = matchesBranch(child) && (parent.kind === 'core' || matchesBranch(parent));
+      path.classList.toggle('is-muted', !highlighted);
+    });
+    legendButtons.forEach((button, branch) => button.setAttribute('aria-pressed', String(branch === focusedBranch)));
+    legend.querySelector('.atlas-legend-clear').disabled = focusedBranch === null;
+  }
+  branches.forEach(branch => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'atlas-legend-option';
+    button.style.setProperty('--branch-color', colors[branch.branch]);
+    button.setAttribute('aria-pressed', 'false');
+    const signal = document.createElement('span');
+    signal.className = 'atlas-legend-signal';
+    signal.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = branch.title;
+    button.append(signal, label);
+    button.addEventListener('click', () => {
+      focusedBranch = focusedBranch === branch.branch ? null : branch.branch;
+      updateBranchFocus();
+    });
+    legendButtons.set(branch.branch, button);
+    legendOptions.append(button);
+  });
+  legend.querySelector('.atlas-legend-clear').addEventListener('click', () => {
+    focusedBranch = null;
+    updateBranchFocus();
+  });
   let scale = .85;
   let selected = 'core';
   let pan = {x: 0, y: 0};
@@ -28,23 +74,49 @@
     const angle = (-150 + branch.branch * 60) * Math.PI / 180;
     Object.assign(branch, polar(480, angle));
     const skills = children(branch.id);
+    // Leave room for the neighboring branches as new skills are added.
+    const skillSpacing = Math.min(.18, (2 * Math.PI / branches.length) / Math.max(1, skills.length));
     skills.forEach((skill, index) => {
-      const a = angle + (index - (skills.length - 1) / 2) * .18;
+      const a = angle + (index - (skills.length - 1) / 2) * skillSpacing;
       Object.assign(skill, polar(index % 2 ? 900 : 740, a));
       const leaves = children(skill.id);
-      leaves.forEach((leaf, i) => Object.assign(leaf, polar(1120, a + (i - (leaves.length - 1) / 2) * .105)));
+      // Keep each group of related skills inside its parent's slice of the map.
+      const leafSpacing = skillSpacing / Math.max(1, leaves.length);
+      leaves.forEach((leaf, i) => Object.assign(leaf, polar(1120, a + (i - (leaves.length - 1) / 2) * leafSpacing)));
     });
   });
-  function activate(node) {
-    const fresh = !active.has(node.id);
+  function discover(node) {
     active.add(node.id);
     children(node.id).forEach(n => visible.add(n.id));
     nodes.filter(n => n.parents?.includes(node.id)).forEach(n => visible.add(n.id));
-    render();
+  }
+  function selectNode(node) {
     selected = node.id;
+    section.dispatchEvent(new CustomEvent('skill-selected', { detail: node.id }));
+  }
+  function activate(node) {
+    const fresh = !active.has(node.id);
+    discover(node);
+    render();
+    selectNode(node);
     if (fresh) fit();
   }
+
+  // Opening a Sidequest's skill follows the same path as exploring from the core.
+  section.addEventListener('focus-skill', event => {
+    const node = byId.get(event.detail);
+    if (!node || node.kind === 'project') return;
+    focusedBranch = null;
+    for (let step = node; step; step = byId.get(step.parent)) discover(step);
+    render();
+    selectNode(node);
+    zoom(.95, node);
+    layer.querySelector('[data-id="' + node.id + '"]').focus({ preventScroll: true });
+  });
   function render() {
+    const revealed = [];
+    const existingEdges = new Set([...edges.querySelectorAll('.atlas-edge')].map(path => path.dataset.parent + ':' + path.dataset.child));
+    const newPaths = [];
     nodes.forEach(node => {
       let button = layer.querySelector('[data-id="' + node.id + '"]');
       if (!visible.has(node.id)) { if (button) button.remove(); return; }
@@ -65,6 +137,7 @@
         });
         button.addEventListener('focus', () => { if (button.matches(':focus-visible')) { selected = node.id; center(node); } });
         layer.append(button);
+        revealed.push(button);
       }
       button.classList.toggle('is-active', active.has(node.id));
       button.setAttribute('aria-pressed', String(active.has(node.id)));
@@ -80,12 +153,40 @@
         const mx = (parent.x + node.x) / 2;
         path.setAttribute('d', `M ${parent.x} ${parent.y} Q ${mx} ${parent.y} ${node.x} ${node.y}`);
         path.setAttribute('class', node.kind === 'project' ? 'atlas-edge atlas-edge--project' : 'atlas-edge');
+        path.dataset.parent = id;
+        path.dataset.child = node.id;
+        if (!existingEdges.has(id + ':' + node.id)) newPaths.push(path);
         path.style.stroke = node.kind === 'project' ? '#e5c27a' : colors[node.branch];
         edges.append(path);
       });
     });
+    updateBranchFocus();
+    if (document.documentElement.dataset.motion !== 'off') animateDiscovery(revealed, newPaths);
+    section.querySelector('#atlas-unlock').disabled = visible.size === nodes.length && active.size === nodes.length;
     section.querySelector('#atlas-count').textContent = `${active.size} explored · ${visible.size} discovered / ${nodes.length}`;
   }
+  function animateDiscovery(revealed, newPaths) {
+    // Animate emblems rather than positioned buttons, preserving map transforms and focus.
+    revealed.forEach((button, index) => {
+      const emblem = button.querySelector('.atlas-emblem');
+      if (typeof emblem.animate !== 'function') return;
+      emblem.animate([
+        { opacity: 0, transform: 'scale(0.45)' },
+        { opacity: 1, transform: 'scale(1.12)', offset: 0.75 },
+        { opacity: 1, transform: 'scale(1)' }
+      ], { duration: 460, delay: Math.min(index * 35, 350), easing: 'ease-out', fill: 'backwards' });
+    });
+    newPaths.forEach((path, index) => {
+      if (typeof path.animate !== 'function') return;
+      path.animate([{ opacity: 0 }, { opacity: getComputedStyle(path).opacity }],
+        { duration: 380, delay: Math.min(index * 25, 250), easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+  document.addEventListener('portfolio-motion-change', () => {
+    if (document.documentElement.dataset.motion === 'off') {
+      world.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+    }
+  });
   function center(node) {
     pan = {x: viewport.clientWidth / 2 - node.x * scale, y: viewport.clientHeight / 2 - node.y * scale};
     positionWorld();
@@ -105,8 +206,16 @@
   section.querySelector('#atlas-in').addEventListener('click', () => zoom(scale * 1.25));
   section.querySelector('#atlas-out').addEventListener('click', () => zoom(scale / 1.25));
   section.querySelector('#atlas-fit').addEventListener('click', fit);
+  section.querySelector('#atlas-unlock').addEventListener('click', () => {
+    nodes.forEach(node => { active.add(node.id); visible.add(node.id); });
+    render();
+    fit();
+  });
   section.querySelector('#atlas-reset').addEventListener('click', () => {
-    active.clear(); visible.clear(); visible.add('core'); selected = 'core'; render(); zoom(.85, byId.get('core'));
+    focusedBranch = null;
+    active.clear(); visible.clear(); visible.add('core');
+    selectNode(byId.get('core'));
+    render(); zoom(.85, byId.get('core'));
   });
   viewport.addEventListener('keydown', event => {
     if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom(scale * 1.25); }
@@ -149,7 +258,8 @@
   viewport.addEventListener('pointercancel', endDrag);
   viewport.addEventListener('lostpointercapture', endDrag);
   viewport.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey) return;
+    // Reserve Shift + scroll for map panning; plain scroll belongs to section navigation.
+    if (!event.shiftKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
     pan.x -= (event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX) * unit;
